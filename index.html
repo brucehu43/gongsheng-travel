@@ -281,6 +281,8 @@
     display: none;
     box-shadow: 0 4px 14px rgba(0,0,0,0.25);
   }
+  .transport-chip.active { background: var(--primary, #1a3a6c); color: #fff; border-color: var(--primary, #1a3a6c); font-weight: 600; }
+  .drive-disabled { opacity: 0.55; }
 </style>
 </head>
 <body>
@@ -362,6 +364,19 @@
       </div>
       <datalist id="placeList"></datalist>
 
+      <div style="margin-top:12px;">
+        <label>交通方式</label>
+        <div class="chip-row" id="transportChips" style="margin-top:4px;">
+          <span class="chip transport-chip active" data-mode="car" onclick="setTransportMode('car')">🚗 自行開車</span>
+          <span class="chip transport-chip" data-mode="train" onclick="setTransportMode('train')">🚄 火車／高鐵</span>
+          <span class="chip transport-chip" data-mode="taxi" onclick="setTransportMode('taxi')">🚕 計程車</span>
+          <span class="chip transport-chip" data-mode="transit" onclick="setTransportMode('transit')">🚌 捷運／公車／客運</span>
+          <span class="chip transport-chip" data-mode="flight" onclick="setTransportMode('flight')">✈️ 飛機</span>
+          <span class="chip transport-chip" data-mode="mixed" onclick="setTransportMode('mixed')">🔀 混合（開車＋其他交通）</span>
+        </div>
+        <div id="transportHint" style="font-size:0.76rem;color:var(--muted);margin-top:4px;">自行開車：規劃路線後自動帶入里程、油資與 eTag 試算。</div>
+      </div>
+
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;">
         <button class="btn btn-primary" onclick="calcRouteAndFill()">🗺️ 自動規劃路線並帶入里程 / 交流道</button>
         <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:0.86rem;">
@@ -401,7 +416,7 @@
         </div>
         <div>
           <label>火車 / 高鐵</label>
-          <input type="number" id="fTrain" placeholder="0">
+          <input type="number" id="fTrain" placeholder="0" oninput="onTrainInput()">
         </div>
         <div>
           <label>計程車資</label>
@@ -741,6 +756,9 @@ let state = {
 };
 let attachments = []; // { id, name, dataUrl, width, height, addedAt }
 let currentRoute = null;
+let transportMode = "car"; // car | train | taxi | transit | flight | mixed（開車＋其他交通）
+const TRANSPORT_LABELS = { car: "自行開車", train: "火車／高鐵", taxi: "計程車", transit: "捷運／公車／客運", flight: "飛機", mixed: "混合（開車＋其他交通）" };
+function isDrivingMode() { return transportMode === "car" || transportMode === "mixed"; }
 let etagAutoFilled = true; // #fEtagFee 目前是否為系統自動帶入（或空白）；使用者手動輸入或點選牌價後為 false
 let lastEtagEst = null;
 let map, routeLayer, markerFrom, markerTo, markerOn, markerOff;
@@ -1075,9 +1093,11 @@ async function calcRouteAndFill() {
   const totalKm = Math.round(oneWayKm * (isRound ? 2 : 1) * 10) / 10;
 
   currentRoute = { fromQ, toQ, pFrom, pTo, onIC, offIC, oneWayKm, totalKm, routeCoords };
+  if (isDrivingMode()) {
   document.getElementById("fOnRamp").value = `${onIC.road}｜${onIC.name}`;
   document.getElementById("fOffRamp").value = `${offIC.road}｜${offIC.name}`;
   document.getElementById("fKm").value = totalKm;
+  }
   recalcMileageFee();
 
   // 更新地圖
@@ -1092,7 +1112,11 @@ async function calcRouteAndFill() {
   }
 
   statusEl.className = "status-bar status-ok";
+  if (isDrivingMode()) {
   statusEl.textContent = `✅ ${sourceLabel}：單程 ${oneWayKm.toFixed(1)} km｜${isRound ? "來回" : "單程"} ${totalKm} km｜交流道：${onIC.road}｜${onIC.name} → ${offIC.road}｜${offIC.name}`;
+  } else {
+    statusEl.textContent = '✅ ' + sourceLabel + '：單程 ' + oneWayKm.toFixed(1) + ' km（僅供參考）。目前交通方式為「' + TRANSPORT_LABELS[transportMode] + '」，不會自動帶入里程、油資與 eTag；請自行填寫票價。';
+  }
 }
 
 function setPlace(inputId, val) {
@@ -1104,7 +1128,7 @@ function setPlace(inputId, val) {
 
 // 切換「計算來回」時，若已有規劃路線，依單程里程重算總里程（原本只改試算、不改里程與油資）
 function onRoundTripToggle() {
-  if (currentRoute && currentRoute.oneWayKm > 0) {
+  if (isDrivingMode() && currentRoute && currentRoute.oneWayKm > 0) {
     const isRound = document.getElementById("fRoundTrip").checked;
     const totalKm = Math.round(currentRoute.oneWayKm * (isRound ? 2 : 1) * 10) / 10;
     currentRoute.totalKm = totalKm;
@@ -1113,7 +1137,68 @@ function onRoundTripToggle() {
   recalcMileageFee();
 }
 
+// 非開車交通方式：清掉開車專屬欄位（里程、油資、eTag、交流道），並停用這些欄位
+const DRIVE_FIELD_IDS = ["fKm", "fOilFee", "fEtagFee", "fOnRamp", "fOffRamp"];
+function clearDrivingFields() {
+  DRIVE_FIELD_IDS.forEach(id => { document.getElementById(id).value = ""; });
+  document.getElementById("etagSuggest").innerHTML = "";
+  etagAutoFilled = true;
+  lastEtagEst = null;
+}
+function syncTransportUI() {
+  const driving = isDrivingMode();
+  document.querySelectorAll("#transportChips .transport-chip").forEach(c => c.classList.toggle("active", c.dataset.mode === transportMode));
+  DRIVE_FIELD_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    el.disabled = !driving;
+    const wrap = el.closest("div");
+    if (wrap) wrap.classList.toggle("drive-disabled", !driving);
+  });
+  const rt = document.getElementById("fRoundTrip");
+  rt.disabled = !driving;
+  const hint = document.getElementById("transportHint");
+  if (transportMode === "car") hint.textContent = "自行開車：規劃路線後自動帶入里程、油資與 eTag 試算。";
+  else if (transportMode === "mixed") hint.textContent = "混合：保留開車里程、油資與 eTag 自動帶入，可同時填寫火車／高鐵、計程車等其他交通費。";
+  else hint.textContent = TRANSPORT_LABELS[transportMode] + "：不計算開車里程、油資與 eTag（欄位已停用並清空），請填寫對應票價／車資。若有開車接駁，請改選「混合」。";
+}
+function setTransportMode(mode, silent) {
+  if (!TRANSPORT_LABELS[mode]) mode = "car";
+  const wasDriving = isDrivingMode();
+  transportMode = mode;
+  syncTransportUI();
+  if (!isDrivingMode()) {
+    clearDrivingFields();
+    updateNoteDraft();
+    if (!silent && wasDriving) toast('已切換為「' + TRANSPORT_LABELS[mode] + '」，已清除開車里程、油資與 eTag');
+    return;
+  }
+  // 切回開車／混合：若已有規劃路線，重新帶入里程、交流道並重算油資與 eTag
+  if (!wasDriving && currentRoute && currentRoute.oneWayKm > 0) {
+    const isRound = document.getElementById("fRoundTrip").checked;
+    const totalKm = Math.round(currentRoute.oneWayKm * (isRound ? 2 : 1) * 10) / 10;
+    currentRoute.totalKm = totalKm;
+    document.getElementById("fOnRamp").value = currentRoute.onIC.road + '｜' + currentRoute.onIC.name;
+    document.getElementById("fOffRamp").value = currentRoute.offIC.road + '｜' + currentRoute.offIC.name;
+    document.getElementById("fKm").value = totalKm;
+    etagAutoFilled = true;
+  }
+  recalcMileageFee();
+}
+// 在「自行開車」模式下輸入火車／高鐵票價：視為改搭火車／高鐵，自動切換並清除開車費用（混合交通請先選「混合」）
+function onTrainInput() {
+  const v = Number(document.getElementById("fTrain").value) || 0;
+  if (transportMode === "car" && v > 0) {
+    setTransportMode("train", true);
+    toast("已輸入火車／高鐵票價，自動切換為「火車／高鐵」並清除開車里程、油資與 eTag；若為開車接駁請改選「混合」");
+  }
+}
+
 function recalcMileageFee() {
+  if (!isDrivingMode()) {
+    clearDrivingFields();
+    updateNoteDraft();
+    return;
+  }
   const rate = Number(state.profile.ratePerKm) || 5;
   document.getElementById("rateHint").textContent = `(${rate}元/km)`;
   const km = Number(document.getElementById("fKm").value) || 0;
@@ -1147,6 +1232,12 @@ function updateNoteDraft() {
   const etag = Number(document.getElementById("fEtagFee").value) || 0;
   const km = Number(document.getElementById("fKm").value) || 0;
   const parts = [];
+  if (!isDrivingMode()) {
+    // 非開車：備註不寫 eTag 與里程；若原自動備註只剩開車內容則清空
+    const cur = document.getElementById("fNote").value;
+    if (/eTag |自用車里程/.test(cur)) document.getElementById("fNote").value = "";
+    return;
+  }
   if (onR && offR && etag > 0) parts.push(`${dStr} eTag ${onR}→${offR} ${etag}元`);
   if (km > 0) parts.push(`${dStr} 自用車里程：${km} 公里（使用者填寫，非自動核銷計價）`);
   document.getElementById("fNote").value = parts.join("；");
@@ -1154,6 +1245,7 @@ function updateNoteDraft() {
 
 // 一鍵產生路線與 eTag 憑證圖（直接加入附件區）
 async function captureMapVoucher() {
+  if (!isDrivingMode()) { toast('目前交通方式為「' + TRANSPORT_LABELS[transportMode] + '」，不產生開車里程與 eTag 憑證圖'); return; }
   const fromQ = document.getElementById("fFrom").value.trim() || "出發地";
   const toQ = document.getElementById("fTo").value.trim() || "目的地";
   const onR = document.getElementById("fOnRamp").value.trim() || "未填";
@@ -1248,6 +1340,8 @@ function saveTrip() {
   const moneyIds = ["fOilFee","fEtagFee","fTrain","fTaxi","fFlight","fTransOther","fHotel","fMeal","fMisc"];
   if (moneyIds.some(id => Number(document.getElementById(id).value) < 0)) { toast("金額不可為負數"); return; }
   const money = (id) => toMoneyInt(document.getElementById(id).value);
+  if (!isDrivingMode()) clearDrivingFields(); // 非開車：確保不存入開車里程、油資、eTag
+  if (!isDrivingMode()) updateNoteDraft();
   const trip = {
     id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
     startDate: sd,
@@ -1268,6 +1362,7 @@ function saveTrip() {
     hotel: money("fHotel"),
     meal: money("fMeal"),
     misc: money("fMisc"),
+    transport: transportMode,
     summary: document.getElementById("fSummary").value.trim(),
     note: document.getElementById("fNote").value.trim()
   };
@@ -1321,6 +1416,7 @@ function clearTripForm() {
   document.getElementById("etagSuggest").innerHTML = "";
   etagAutoFilled = true;
   lastEtagEst = null;
+  syncTransportUI();
   // 清除上一筆的路線，避免下一筆的 eTag 試算與路線憑證圖沿用舊路線
   currentRoute = null;
 }
@@ -2117,6 +2213,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   syncMetaToUI();
   document.getElementById("fStartDate").value = todayLocalISO();
   document.getElementById("fEndDate").value = todayLocalISO();
+  syncTransportUI();
 
   // datalist
   const dl = document.getElementById("placeList");
