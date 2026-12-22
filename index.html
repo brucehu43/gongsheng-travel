@@ -320,11 +320,11 @@
       <div class="grid g4">
         <div>
           <label>出發日期</label>
-          <input type="date" id="fStartDate" onchange="const e=document.getElementById('fEndDate'); if(!e.value || e.value < this.value) e.value=this.value; updateNoteDraft();">
+          <input type="date" id="fStartDate" onchange="const e=document.getElementById('fEndDate'); if(!e.value || e.value < this.value) e.value=this.value; recalcMileageFee();">
         </div>
         <div>
           <label>回程日期</label>
-          <input type="date" id="fEndDate" onchange="updateNoteDraft()">
+          <input type="date" id="fEndDate" onchange="recalcMileageFee()">
         </div>
         <div>
           <label>出發時間（時）</label>
@@ -396,8 +396,8 @@
       <div class="grid g4" style="margin-top:10px;">
         <div>
           <label>自用車-通行費 eTag（實報實銷）</label>
-          <input type="number" id="fEtagFee" placeholder="請填實付金額" oninput="updateNoteDraft()">
-          <div id="etagSuggest" style="font-size:0.74rem;color:var(--muted);margin-top:2px;"></div>
+          <input type="number" id="fEtagFee" placeholder="自動試算帶入，可修改" oninput="onEtagInput()">
+          <div id="etagSuggest" style="font-size:0.74rem;color:var(--muted);margin-top:2px;line-height:1.5;"></div>
         </div>
         <div>
           <label>火車 / 高鐵</label>
@@ -741,6 +741,8 @@ let state = {
 };
 let attachments = []; // { id, name, dataUrl, width, height, addedAt }
 let currentRoute = null;
+let etagAutoFilled = true; // #fEtagFee 目前是否為系統自動帶入（或空白）；使用者手動輸入或點選牌價後為 false
+let lastEtagEst = null;
 let map, routeLayer, markerFrom, markerTo, markerOn, markerOff;
 let isComposing = false;
 let routeDebounceTimer = null;
@@ -924,17 +926,63 @@ function findNearestInterchange(lat, lng) {
   }
   return best;
 }
-function calcEtagEstimate(kmOneWay, isRoundTrip) {
+function calcEtagEstimate(kmOneWay, isRoundTrip, isSameDay = true) {
   const calcDay = (km) => {
     const raw = Math.min(km, 200) * 1.2 + Math.max(0, km - 200) * 0.9;
     const std = Math.round(Math.max(0, raw - 24));
     const disc90 = Math.round(std * 0.9);
     return { std, disc90 };
   };
-  if (!isRoundTrip) return calcDay(kmOneWay);
   const perDay = calcDay(kmOneWay);
   const sameDay = calcDay(kmOneWay * 2);
-  return { std: perDay.std * 2, disc90: perDay.disc90 * 2, sameDay90: sameDay.disc90 };
+  const base = { sameDayStd: sameDay.std, sameDay90: sameDay.disc90, crossStd: perDay.std * 2, cross90: perDay.disc90 * 2 };
+  // 每日前 20 公里免費（扣抵 24 元）：當日來回只扣一次；跨日來回（過夜）去、回兩天各扣一次
+  if (!isRoundTrip) return { ...base, std: perDay.std, disc90: perDay.disc90, mode: "one" };
+  if (isSameDay) return { ...base, std: sameDay.std, disc90: sameDay.disc90, mode: "sameDay" };
+  return { ...base, std: perDay.std * 2, disc90: perDay.disc90 * 2, mode: "cross" };
+}
+function isSameDayTrip() {
+  const sd = document.getElementById("fStartDate").value;
+  const ed = document.getElementById("fEndDate").value;
+  return !sd || !ed || sd === ed;
+}
+function etagModeLabel(est) {
+  if (est.mode === "one") return "單程";
+  return est.mode === "sameDay" ? "當日來回，20km 免費扣一次" : "跨日來回，去回各扣一次 20km 免費";
+}
+function renderEtagSuggest() {
+  const box = document.getElementById("etagSuggest");
+  const est = lastEtagEst;
+  if (!est) { box.innerHTML = ""; return; }
+  const cur = document.getElementById("fEtagFee").value.trim();
+  const manual = !etagAutoFilled && cur !== "";
+  const btn = (label, mode) => '<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.72rem;margin:2px 4px 2px 0;" onclick="applyEtagOption(\'' + mode + '\')">' + label + '</button>';
+  const ref = '牌價約 ' + est.std + ' 元 / eTag 9折約 ' + est.disc90 + ' 元（' + etagModeLabel(est) + '）';
+  if (manual) {
+    box.innerHTML = '<div>已手動填入實付金額；參考試算：' + ref + '</div><div style="display:flex;flex-wrap:wrap;">' + btn("重設為自動試算", "auto") + btn("套用牌價", "std") + btn("套用9折", "disc") + '</div>';
+  } else {
+    box.innerHTML = '<div>已自動帶入 eTag 9折（約 ' + est.disc90 + ' 元｜' + etagModeLabel(est) + '）；牌價約 ' + est.std + ' 元。若與帳單不同可直接修改覆蓋</div><div style="display:flex;flex-wrap:wrap;">' + btn("套用牌價", "std") + btn("套用9折", "disc") + '</div>';
+  }
+}
+function applyEtagOption(mode) {
+  if (!lastEtagEst) return;
+  const el = document.getElementById("fEtagFee");
+  if (mode === "auto") {
+    el.value = lastEtagEst.disc90;
+    etagAutoFilled = true;
+  } else {
+    el.value = mode === "std" ? lastEtagEst.std : lastEtagEst.disc90;
+    etagAutoFilled = false;
+  }
+  renderEtagSuggest();
+  updateNoteDraft();
+}
+function onEtagInput() {
+  const v = document.getElementById("fEtagFee").value.trim();
+  // 清空時只恢復「自動」狀態，不立刻回填，方便使用者接著輸入實付金額；下次里程／日期／來回變動時再自動帶入
+  etagAutoFilled = (v === "");
+  renderEtagSuggest();
+  updateNoteDraft();
 }
 function escapeXml(str) {
   return String(str ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
@@ -1074,12 +1122,19 @@ function recalcMileageFee() {
   }
   const isRound = document.getElementById("fRoundTrip").checked;
   const oneWayKm = currentRoute ? currentRoute.oneWayKm : (isRound ? km / 2 : km);
+  const etagEl = document.getElementById("fEtagFee");
   if (oneWayKm > 0) {
-    const est = calcEtagEstimate(oneWayKm, isRound);
-    document.getElementById("etagSuggest").textContent = `參考試算：牌價約 ${est.std} 元 / eTag 9折約 ${est.disc90} 元（請填實報實銷）`;
+    lastEtagEst = calcEtagEstimate(oneWayKm, isRound, isSameDayTrip());
+    // 自動帶入 eTag 9 折試算；使用者手動輸入（或點選牌價）的金額不覆蓋
+    if (etagAutoFilled || !etagEl.value.trim()) {
+      etagEl.value = lastEtagEst.disc90;
+      etagAutoFilled = true;
+    }
   } else {
-    document.getElementById("etagSuggest").textContent = "";
+    lastEtagEst = null;
+    if (etagAutoFilled) etagEl.value = "";
   }
+  renderEtagSuggest();
   updateNoteDraft();
 }
 
@@ -1263,7 +1318,9 @@ function clearTripForm() {
   ["fTo","fOnRamp","fOffRamp","fKm","fOilFee","fEtagFee","fTrain","fTaxi","fFlight","fTransOther","fHotel","fMeal","fMisc","fSummary","fNote"].forEach(id => {
     document.getElementById(id).value = "";
   });
-  document.getElementById("etagSuggest").textContent = "";
+  document.getElementById("etagSuggest").innerHTML = "";
+  etagAutoFilled = true;
+  lastEtagEst = null;
   // 清除上一筆的路線，避免下一筆的 eTag 試算與路線憑證圖沿用舊路線
   currentRoute = null;
 }
