@@ -415,6 +415,54 @@
     #printArea .p-voucher-cap { font-weight: 700; margin-bottom: 6px; font-size: 12px; }
     #printArea .p-voucher img { max-width: 100%; max-height: 230mm; display: block; margin: 0 auto; }
   }
+
+  /* ===== v5 視覺精修：公勝金版 Logo、單色線條圖示、手機版對齊 ===== */
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-logo { height: 28px; width: auto; flex: 0 0 auto; display: block; }
+  .ui-icon {
+    width: 16px; height: 16px; flex: 0 0 auto; display: inline-block;
+    vertical-align: -3px; stroke: currentColor; fill: none;
+  }
+  .btn .ui-icon { vertical-align: 0; }
+  .chip .ui-icon { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; }
+  h2 > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+  .save-badge .ui-icon, .badge-ok .ui-icon, .badge-warn .ui-icon { width: 13px; height: 13px; vertical-align: -2px; margin-right: 2px; }
+  #editModeText { display: inline-flex; align-items: flex-start; gap: 6px; }
+  #editModeText .ui-icon { margin-top: 3px; }
+  .voucher-title { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .voucher-title-main { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.88rem; color: var(--primary); }
+  .voucher-title-sub { font-size: 0.74rem; font-weight: 400; color: #94a3b8; padding-left: 22px; }
+  .voucher-links a { display: inline-flex; align-items: center; gap: 3px; }
+  .voucher-links .ui-icon { width: 13px; height: 13px; }
+  .voucher-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .drop-ico { display: flex; justify-content: center; margin-bottom: 6px; color: var(--primary); }
+  .drop-ico .ui-icon { width: 28px; height: 28px; }
+  textarea#fNote { resize: vertical; min-height: 64px; line-height: 1.45; }
+  @media (max-width: 640px) {
+    header { padding: 10px 14px; }
+    .brand .sub { display: none; }
+    .brand-logo { height: 25px; }
+    .brand h1 { font-size: 1.02rem; }
+    .toast {
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 13px;
+      padding: 10px 18px;
+      text-align: center;
+    }
+    .voucher-controls { flex-direction: column; align-items: stretch; }
+    .voucher-controls > #btnCaptureVoucher2,
+    .voucher-controls > #tripVoucherCategory,
+    .voucher-controls > .voucher-upload-btn {
+      width: 100% !important;
+      min-height: 44px;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 0.88rem;
+    }
+  }
 </style>
 </head>
 <body>
@@ -422,11 +470,14 @@
 <header>
   <div class="header-inner">
     <div class="brand">
+      <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHsAAABsCAYAAABKFM1cAAAih0lEQVR42u19e3ScV3Xvb59zvu+bhx6OE9tJyIOkELAkKyZxCH3cRrrrtlAIJJY9atbl9qYJIFk2Do/ecldXWXyalrLo64Yk2LLdUOA2kNsZZOdVCqVUSoHwcuKnFDBJCCQhED/1mJnvdc6+f3wztuxIo5EjW7LRXktrlkaaxzm//d777EM4z2lgwFXLjh5qBIe20YqTjmLts5EOiWM8LlNI4mjgeS9idKSzM6/P572g83lxu3Z8aJFCUF8He+zwK6XCqu5t4an/s3Nrl5W4Ml3PJS9dcNTI29553+gC2OcYDfd3XeJpJ3pL5t5DRMSV55lBlVUTMOF5V3zvkReXJCOLV67Z8goWaP4zLzNouL/rkmdzXY0zYOrjf9+fe9/iZ/rXLV3YynOAfvTIRy/a+1jPBa9Fc+3uX7f02W+cxCwLNN/owFc3Ovtz6y8GAK4C9E8H3MR0kn6g//2X7dzaZZ1P+yPOM7wbDhYKx061x8ftci4jd+W6X1c6MnLBgdzGJVVUOo9qMdZwubPofPJtzhuwd+7ssqKSr9rv+KI32d85l5PPWBddai2RI01rPvOyvCAVDPd/+JJJtAADwPWZraOB0dJ1XYFJGGcB7Dmk9ItRwqTT/mSSyLmc3G8NXOqHdLSlffM4M+g3fu+vR4wmf2d/1yWTaQEi4oRlzNubh50FNT7PSAdkXUjCnyidlZDqQPKbF1NIR1s6N4/HOIIZoJbOu4/YjvT2PnzXMpws2gQALx+i8AK7Xi2APc9yBQFS0vvFIX3q87vyRy4MS3KkDPRxRiDEgLfe3He0dExHe790woOvSPoFFoVhwTlvwD5vFpJKWPwyijTR8BIAIUOyk5aY6HxN4AYGgPp6wIm0OfU9pe1R2qrnBcmeP8QAEHlsGpYskacCeW3HskOlEhq+99WNDRN44ERc/qWui8Yitn6jc9vIcc1f/p+w4CiPxvQC2POO/EAcJedU75ooa1r33vcLMRI1HigDzhz/fX/uI4sjS6kbOzf/crJ3jCylEo2XhwtgzzM6uGSJB7bsyWJsysL8y4/6XkIJDQe+urGBCLxrx+2L7LpItkwCNAHsuq5ISKm+MIjgfNkjOo/WwfsfW39xdGR0bOX/fKAwqb53IZ5u/fAykiEVRBises+2Q1O94dP331mfunipuvLmTx9dcNBmz+DGgVBvb8x4vfFPL4De3iwT1ZTQYAA4eLBwbFE6fSGAwqnOWEXCgc+8PPD52xNTJV9io830o4c/WH9F8dlfzWgtDOrtdal3wjriNfUyiCbN6p23xAzK5TKScxnJ7IpydmpaZmDXFcdfN81rvr99w4XD39hw4eloroot392/bunOXPVCCLuu4FxG5k58p2k/y3VdwTzhdXx2NSudeYCZkO8UyDQxUfZV4c3OrV1Wepm1JDIiSSJwwNIWTEUiFaSsYOTKm/uOTqoNchmRBzBZd8neh+9aBhkGrSde+yopn8wMAMDOL3VdVFcPvDlW8XRqgiafH6ZMZ95MJqW7dnxoUQJYxBzZhjgF0gEb2/fZLyb0JYdbOrPBq/fHFcgPEzI5M7Hufk6BnctlJE4BY9eODy2yOGwBm2sh6DowmkG0mIAGZnYYZAMsAQQgColRAGEExD+Hpl2s+CloPL2io+/pk6QxnxHI5M1Elb/3y+9bFilj3jJ0xWHKvprJJmO6xOvUhSKgsKlj0+EK0CeY9eT337e9ZzkklpOh60BohcHrDbCICGkwWwBsgDSBAyZ4AmKcjTloCEOCxF4i3mPZcvc1EzpjcrmMzEwhFPMS7FwuIzNDTVzZ4J2PdF2UiNTvgcxakLxeAFfWpWxow2BmaMPQxoA5jomYAUFxTlMIghQEEgQpBIxhFL1wnI35kVDiUR2af12xpu+Hx4HPZeREUH6640OLYIUJhAXv8OVOYdWqV7clcc61f556JV3wdYJk4/jyW/92bCIT0QRm3fdIzw2S5S1G67eDaHk6aaeFoPj7m8paGGCG4TgVR0QQBAgh4rUQQUlCoRQiMuZ5Zv6B0eJhsuQ3W2+591fHpb0cNs5LsNl1BXpPfMHdD62/MSHEewHc6tjycgAIIwM/1EzMmoko1pEcPzLo1OITEZg5LkpwOR8iBUnHklBKoFAKtdb8BAH/lCYrf9Xqe45VGK6zM29iyXTFk/mX620nkRB+RAFKOpWwuOg5lJC+clTC6FEuvfGP7hujSgw+AeQDX924JPD0rSB8gIiuq0vZMoo0/FBDG9ZA3OfEzFRW+pOvAwCB4kdmZpB0bEmWkiACCsXgF1KKx0ibvjet3ry7wry9Q02czc4O6LMCNucysrI5u7ev/x1H4qMMcWs6YZEXhAgio+MPY4r5/fQ/N0adGQATkUwmLCgpMDru/YyEuDdk9Y9vWX3PsZh5XJooHblcRq6su1hZyVF6em8Df//I4nDiRjK7QoisYQb2f+0ji8n3P0SgOxO2uowBlLwQzKzj709E9Jr2r6zHYjttSSGTjkLRC30S9Figg0+33rpt5wTm1XMKtuu6ore3l4mIn97R/Xqh7I+D+A5bKTFeDACwjjeEzkjyhgEmwICZLUuphCMxXgyf09p8csWavi8QwAOuq9qyWV0t7Kk4fNSZ164LsXZlzx1E9PH6lPP6kh8hirQu/5+gM+TnMDMDMEQk61M2vCDytMGDYeR94to1979YCetei5TTa7HNFW7bv2N9txD0qXTSXjw67jMIhuLs3FkLLRhsiGFsWylLCZT86FFo/K+mjk0HYsfnZAfr5HAr1gB7dnStcKT99wlH/Z4faoRBFIEgzhSzTsXAABtBJNNJG34QvRIG5tMtazZ/BgC/Fik/LTAG3JtUe/bx6Mkvb7i0rh6bLEvd6gcaUaQ1Ecm5TdKwIRCnk5b0/OhoaKI/a129dWtFE02UjIm/792xvttR4m9tS9aPl0INMNFZBHlycwVjKSGTCQsFL3zk2JFw/W/98daXKvt/xsGu2Od9+e42ZasvphLWFaPFQINZlH2ueZLAYa2UlAlbolAMPze85+D6zmw+YHYFUdZUHgc+f3ti6aL05lTKvqPkhdDazDnDnqreCaTrUrYqBeELRuv3Nq/e8q2JftIZAbvCUXv7e+5wbLmJBCV9P4qISM0SJ5/4YjQbDiQbZqCxPiGKXvhvI6Wx22/s/OIvd+7sslat2hbu7O+6pM6yv5xKWm2j477m2WHY2PqevBaaDeZ1HCVheNwL9F2ta/o+P1OVXvOXGBi4SbW3Px7t7V/fnUqoLUGkEWljBM1c1XEcbxk+kdYmQUJM3GZjmBkwJ9Jbp69WmTmqr3OU50VDJPR73nRz33M/fqznajbykYSjmscK/mkzbMVs8IkNFRNXwgwYY0wlBiuHmeJ0GMAwG0sKYSmJoh/2tHb0bangMmtgV1TG3v713cmE3BKE2pj4HI2Y4aYbAoyUQjm2AgmCIEIYapSCMADiciKBSAhKpxMWuLxhkTbw/JBBZE7HZDBzVJ921FghGCaJP2GNv69P202nBzQbBjGBybGUUOVYmQAUvBDGcCEOqwAwOcmEsmwlYQzDMMMLImjDuryAGTmyHDtvSDiWKHr+R1as3vKZWgGn2oHu7k4mnC1BGBltmMQMNpsBDWaRSthkKYGxgj/KhP0A/wBMe4SUP4386Chb7NsAIkNCCGpgTcsAsxyC3iqIVkgp3piwJUp+hFAbXY7bxUyYzVJSMDOICGGkDc1IM8UgW0rIpK3KoJlnteZdJOgJYegnLPigMTxqBBsbQKQ5ASkWW4IuCzVWgvm3BVFLOmWntWaU/BAMaALkDCScpSC2LSlKpai7dW3ftloAp+qbk5FEeb1ne/ct6YTzUBBEJpoB0MxsiIB00haRZnh+9C0l6QFfY3Blx6YDM5GlnY90pexI3qAk3UZEq5OOtcwPIoShjphI1hr/xsmruN2Qal4HGBR7xglbwQ+iX2jNjzL4y9yIp1rajzcz1kQ/euSDb9aRbjOEP1ZS3pi0JcaKQSVRJGoFXEliSykqlMJbVq7te3TAdVV7NhvNGOyKt7qvv/taZalBAhrDyNT8ZcAcOY6lACAM9aMcmXub1/b9+8Swp7l5mDKVJzJNfLz+CyBf/lu+/PtER2RP//svE8JZS8x/2ljvXDoy7pcZa/ZDJWY2QgiRTloolIKXGbQFire13Hyiw6VS9Kl838xQ0wkXrRdAfphQ+dsp8f7QQ+t/Vwj8KZG4WQqC70cRajQrZU1FAI4Gvm5vzfTtreBWM9jMIPS6NNR8MMWKv1WXclaOF/2aQpJyJgiNdQkaK/n7SdOfNXVseuykCtWEQskMnDrK5zNiIvDD/V2XCGV/FMQfllIoz49mN2wqM6zWxtfMm9nnv6m0MR0HeIpkzbR1hOaTy5pDO3puJSE+lU5ay0fH/dhrrUHzMLNOp2xZ8sI9HOB3mjNLir2URbbs3E4LdsWl37u957ONdYkNI+OeFrUBbZQUQikBP9D3eGHkrurcNlKpA8/WZINK2bESZ+7v/+B/lRbuTSet5tExr2bJmA7o+rqEKnnBcBhEXSvWbv3Oicra7NWeJ5Y1d33+9kWqMf0XyYTaGIQaWpuatBUzR4vqE+roqLetdU1f91QhGU0F9L4dG96esMXXgkhrNtM7Dwxox5Iy0qYE8Puabtn84KlFkjOgYmlwsFe2t2ej3f3rljqWui+VsDrHCr7GDByeSUjXpx1ZKAa5MYP1N3ZsOjwwcJNqaxvUZ6rBYOI+7X9o/XsF0f1KikQQ6prWQgRtKSnCIHxXc8eWf50McHGqqswMNfHOXFcjge8GCFyDsmWwTjpKGmNe9ALz35pu2fzgwICrmEF0BueUEBG3t2ejXC4jV67Z8sqb3/3Z28YLwT/Up2wJ4LQ+l8tAjxXCLctv2XTbjR2bDudyGdne/nh0JjtJqDOvmUEDrqtabt38pcDX7zKaf+lYSho206JgDBMRkQHdu/ORrtTQUBOf2vZ0sorIZwRls8axxIbGOmd5yQ+n5SpmNo5SMorMiwXfvOu6TN8TPOCq9vZsNFNbdrrU2ZnXcR8Yo3n1pq6xQrC5DHg0U6Ab0rYcG/c3t6z+bA/AYNcVZ2uwDhG4PZuNeMBVKzu3/EexFL7DGPNywrYEc3WxIyLh+aFuSDtvsCP1p9ls1lR8nFeBza4rkMmbHz/Wc7UU8mPjpdBMlzQxDFZSkAEXC36w+vpM396tW7ssas9GOMtUcfjYdUVLx+YNowX/C/UpWzFY12gSdH3SluOF4PMtHZs3HO8WyZ6ZFqGqa2nPRju3dlnX3bZ1jxcEtzFzQSkBw9MJD4miH7EEPvzkQxsuzWTyZmJTp5gY6hCBgwAfq0vZjZE2PE1Kj6UkI6WgIAj/x/WZbTsHBlzVPclEorO2SUSM3l5m1xWHLhj+wGgx+I+6lCOZq6t0ZtYNdY4slPyvDYUHPxADHdfp52otq7q3hQMDrrp27bb/9ENzp5JCSEHTSDcoirSpq3MW2Ww2EoGbm4fpJLDdsqr6wYM9lwui/z5eDBhc/bQIM0xd0paer/+qdc3WHZzLyPY5kOjJAQfa2x+PjJG3e6Xwl7YlBabwPhhsbEuJghe+EITm/RWVPZdAV6i9PRsNuDep1o7NuZKn/yadtKQx03lRJIpeyIKoa1eu+3WdnXldkW4BAG3lx5SDO+rTTn3s8ldJuBB0OmnJsXH/icOLl/QOuDcpZPIG84SIsoZzGXntmvte1CF/1FKCpgKPQLFEaHPXWzq3vsS5jDxT3Z2nQ229j2tmV7yYlJ8YK/hPpROWMFXsd0W669POYssS6wCgIt1UThNzOR25P2Grq/wwmtJeM8CSwIKENhG/rWnNpqfOZHg1G+HMvv6ef66vczrHir4mnMgXGGbTkHbE2Lj/xRVr+v54vq9j7/YNv2kr+o6OS4KiWg7ftpTwgui5wxFd294ZT5sQQE4AQFLL308mrKpAV/YonXJEGOkvNK3Z9FRunm5QnIuM05ak6M9LpaAgSYhK3ZyZWUlBxVIwIhxymUEYys/L4znUmde5XEa2dmz6bhBG96eTdlXpBkj4QWTSCfvqixT/PgAMDrpSAEMMAAZY6ygZN/BVSYVKQaJQCkaUMJ9iBmUyTfP2/BJlY3XecsvmZ0KDvnTKpgm229SlbIo0b2u+efPPkM+J+CzY/KRMpokZIMnirwqlYFRJSfyqNomT1LlRipgIfwgAbW0wgihr9n6p5wI2eEfRC4m5SlqUyKSTFkXaPLB89dbn8/mcmE/2bSrpZoAs0pvGCn5RSiGZ2Sgl5Oi4f9SxzT3MTBgamteH7oiyJp/Liea1m39mNP/fdFIRiKoIJsmiFxEzvX3vYz0XEGVNHEvWoT2dtC4MtZ7SMSuf1JDFUugZ5i3lgA3znSibNflcRixfvfV5w3gwnbAAIEwlbDBz7k3v3voS0EtzEU/PnPKxjjb8j8ViGJVr4Dylo6a1SSZUIwVoPxFna9zk2AoCVM326lTS5siYwZVrtuw/m5ml16wCkQEDJEl8seRHIIJVKAUMKf8prsQNnxPn1Ds785qZ0ZTZsjs0ZjCdtMFVzK4A6YStAOAmABDx6Rrc6AcRTHyobuqAi5kI9M8AMHgOTW2gzk5DADeFv3oiiPT+xrqEiLTZ+7T/q+8Rgakzb86VtSCfFwSwYPoKwHEFcCpPGiz9IAIIb2PXFeKZr/VcxkxNQWRQPnY1qQ6XUohCKRjVJvj3OP7rPZcGy/CAe5OizrwWTA/Xpx0m4oc7O/Oa47r0uXNIvuxbyJT+eqEU+FIIMfVRF6IgNADQtOe6w1cK3xNvIUKd1mbKllcm0klHgUE7Wzvuf4mZaT5kmGaUnGheGk9VAr596FiJBMR/4hwkymaZmWnf2JEXmPGDZELFhngKu62NAYHSpE2rAPMbUwmLUL0kyFIKgPmHRGAM9spzbpfKGT7lYHexGDwfGrNv4vPnkpYaHOyNa9WEnUpKUJUCiWE2qaRFElguDPhNQkxTi2RI348A4AcAgIPD59xskIqBiqzkmJAiX3z+8Fj5+XNuLW3H9593BUEEruJrERELIhjgDUIwXRVFOnbApvLqCBSEGmz0MAD0DjWdi4Ng4iF4I3UhEff/5uXn8Mir8v6bUO4OQj1NrxpTFGkIwpWCwct0lUnszGApCQZ8WAnrIAD09vaeu1N/MtmwKTi4k87hm356y4/pRv0rbXhMxpqZp2BxiuIpF5cKABcazXFUNakeYJZCAEyHgvFEeZzUuTs+rRxqndMjKnt7swwA3ogogviXSopy2muS9Z5oLbtQCEID89SeOBiQUgDEB699tq6EBZo31LxkiUegY0JUGTVAoLgETvWCQXWGq0kClYeewD+eUqSFjZ5b9VR+aM9GBIxTPJhn6nA7HuaTEjP4gAWI56VZoppDR8G/TiMWzzNiBhnmmg9ECADjYppTJmXTn6x0XC7QfAgiAQy60gApNtVz5CI+DD8mwOxVU9AMJmMYANV/N1++HGVBF8yPcPvgwYQAFhkzdexcHnwAIh4XAF6SsetupojJKYwMwHzZRXUX12EB7Xkk2qhjxqWRrlLEAqPsrR8RRPSKFISpGlwqyXQpxKJgHEvKgd6Csza3gXa8/xYuVlKkteGpQ2eK6xoE/EIQ8LySAqjqujPblgDbYWsc4A0vgD2nYB9vDW6xVBWtXA6z46QL/Uyw4ed42sHXZGxbgVheBwCDS5oWwJ5LGoz3n0ncYNsS4KqNksTxFOBnlJDYXyiFjGoH+AiINIMNvzXmi2x5fueC8Z6TlEpbVrPriv145booMuDqlRBZKIVsJPYLpdUeAKNSiFfNIpto4z0vhBBYNdy//goisOu6C9I9B+S6LhGB91975CoCXV/yI0x1VIsZcV0DGGWt9qg3dtz70tBDGw7YlrwhMppPVH5PcdLYmLqkky4Ug98H8A+9vcOUzZ7ZhAERePfX/yRtFUr9li2u9kNjwDxvYn0i0qmEJQt+8MMVt/a9d8LmnTGN19Y2KLJZGJB5d13KTo4VA000hVYmZtuSVPLNgdaOe19SRMT7dvR827bEqpIHEw9mnfyV5bg7E4N9dmraTkmICPzmpGNdCUQQ82diJoxhJBMKRS84ctbM9WCbyeWWSoDfPZ2vRQxjW5IKXvAdIopTbUziW36oP8Lx0PupzLYoeCErKW768Y71K6+5Nbunt/nsHP0RRMVSEBo/1AbzqKuVQLrkhZIIZ6UamMtlZKYza4YfWnetFOKmQilENV+LCcIPI5KgQVQ2TgT240UvPKKkFMxVimXG6FTStgOg52y287CJp/BP9wMmii+ZmJ2f8vtV+UxwfMvB2WQwsNb0gaSjZHnQ/ZSZM0tKUfTCI7IUfQcABLMrWjrvPiKI/i2dsEBU5Q1AslAKWAr6w6d3dL+eOvOG3TObL5djHoG4Pp20ZCKhrHTSkqf+pMqPSs7ezjMzLCUoNeH9T/1xHGWnk7YEo+6MM7zrikxnPBlDSXF7wQu56nRHYpNMWCDC19/83m2HmF2hBgchABhDlAsifVt5iGqVbBrrhrTdODquPwHgznzz8BkBu/IdAmexx/zKnx8bDy7k0GhDkyX8BeJBqvxBx5ZXB2HEr20gPJtkwiLPD/cGBf05AVJMr05cCGY+ErEC0c8rUnemwM43D1MnYPb46G2ss1JVHbP4u1AYaoDxldjWQxw/n33gno2Of3k0nLDV1X4YmWqbRQQjhTBRZNpbOjZ/e7busHittL9/w182NNgfHxnzXtPwO8Ns6tOOKBSDO1pWb/7CXK+rsr9DO9b9F8uyBoJIE6Y5n+3YijxfP+Mk5Ipr3nmfzwApInB82Ps+f2h7zz86jvqkH+gqXnnshTq2UJE2fT/PZd56+VCTX2GaM+aYVPuHqy8QeO6o2UP4p7GC/zEpSWkTT7E9HawdS6JQ8A8iSjzCuYzEkiaq2j59Bu/iih3uJt75SFeKtdgsBEk2bKqlUZjBjq1E6EcPXPPO+/zKYX4FnGgN9oz/AI/R/xaS6rTmKQfoEJEo+pFuTNktI+MXfvKKbPZPdl7aZQFnZnhODVpD53IZ2dmx6cD+7T1bGhqSdx0b805z8B1zXcqWh0e9v27tvPsI5zKS5nBWzJPbutSq7my4p3/dXzfUOy0jhepjRZnBlpJidMw/ZLxga8yM+eNz209SFfu2r7u3sT65sQZVyETQjq1UsRD+UWum7wEecNVcbUzldpxM8+gisv1v25ZaXvJDntmobDZJ2xIlP/xGS3ToD3qHmngGl7/O/prK+7l3+/o7U4663w+15mk6UwyzXlSfkCNj3l+u6Oj7xMTRIcdV9VD50Loi/j/jBf+YUoK4+twt0gYyCDXbjtiyL9/dRu3ZaGDAnZObe8uAiJbOu49EgVkdaTOuqqWAX+19sxJC+KE+OhYFt1FnXjeXx4XNxXoGykDvy3e3WYo+G2oNbcw0AwhjqR4p+IeTaf4sM2ji8abjYGezWQN2afnqrc+HRv9dOmELTDPMUsS1biaitLLVw7vy3W3t7fGEvrMuBfFNPhEAkBLvF4SEYeZar2cgItKGjaWovl7ZHy+bD+O6Z78VizmeELkrvnTnYSJKRpGpQUuxSSUsguG73/D2La/EV1idYFaaTBX+wY1H6lKl6IephHWNF0Q1jbS0LSWMMaOszXuaOvoe5wFXoa1Xn43TnhVV9dV7NjpXXKE/U5921o0XfDaTJfpreLv6tEOjBW/TE6/oj3R3bwvP1hSlidOW9z3U0y5JPCSFaAjCqJbpxNqxlfT88Ee+0tc/+uQl3qkmSJyqCpubh+lt77xvVIB7olhqMV0HKhGJIIyMENQgLfHonu3rP0Dt2YiIuHz++YyQ67piYCA+d/3dh+9adtVV/GhD2lk3WvAnr+jUaBFGC75uSDsbfvcS+5GnchuXUGde84CrqjX1vWa17bqKiJg683rf9vU9jlKPCqKagGaABRG0MUzMG1a9Z1txMhNUdd74vu099zTWJ+4aGfNqujQlnjcuhVIC2pgtUan05y2dnzvCrivyzcNUuQx1NkBua4OoTFTc+1DPuxTEfcmEdVWhGEQgzMK8cUTplK08P/xJxKZ7xa19A7EtvUkNDraZ2bgMlQHK5zKiMqB+f+59i61U8m8liTvD8u1KNd2OwBw11CfUsTHvM60dfR+ped748diu16UXmkedEeU9kU7aK8dLQa0D5pkI3FCXEKMF/3ki/ljzLX35iSoXQ02MbJZnknFiZsrnO8WSoVeoclvdnv6Nlzk2fwzAByUReWF00lC7WVCrOuFYMtJGC+KtMtDZN6zZ8kplHfE1EDMbNM8AwXUJzcMnjefe95V1f0RK/EV9ynn9WMEz5StMartJIGnLghc+6Tjyt9/4/cUhpoggqJrDQ9mseXJ7z/K0kt8WghZ7QVRzKGOYddJWEgT4ofmmIv67B59a8m8TJWJgwFVtB4e5wgkTZ6rly0NtKskUOuWOEMtyegTR+xOOWjpWCOLG6TN0RwgRifo6ByUvfMEY3sQh/7/mtZt/dmrSZ7p1DC5poonzXXnAVXuPHLxVEjakklZbpA38QFdNg56S3OKEo8gYPhJG9NYVHfc9W8FtihTq9Gm63f1d70hY9g5t2DGvvui6atxKANJJRwRhhDAyPyRQTrH5ly/vWfrjmajC3f3rlkpBNxLTWinpHemkvbTghYi0mdE1SaePORvbkjJhWyiUgiOG+TGj8c+w/Cdbb/ncr2aiofZv39gqLL4ZhjscS10nBKFQCky8sbUxbOUoNYFKfhh1rFy75evVLoOZFuzYcYivZNz9lZ4/q09Znyp64encsqOZWaSSFkkhMF4IQiFotza8n9g8yZb1E2HCgwhFwJZkoUlEpOulNJcZjRUEXA9CayphXyYEwfMjhPE1x2f1/s/yNVFGle+6jrSB70cvMXgXIHaDeA+TeFlGYoRNxGxJBmtbgpZpY65hordIQS3amOsb0o6ItEHRDw3FjSFyphon6Vii6AUfal2z5d5a7vWa1pFp620zjDaxXx1sFNOcFqxCkohQ8iLNAISA5TjqBiXoBsN8R3wjnwXfaIbRYEmUdhQoRhMgwA90mfuJyzf2nfW5LmXGklGkeUwbAzDZSr7OsdXrANxsytPfPY5gCAwTwbIk2eUb/WKPmVH0QpQvq6XTNj1ErJSAENJj1xWDAIDHq76kpg+ibNaAebGI+1heizctCZCGwSUv1KPFQBdKoS6UAhOHGIi7BZhRLAWmUArMeCnQY8VAh1EcglDMOHPam1T2nCSBRBhpM1YM9Hgx0IVSYIqlwJTviSMiojA0XCgFplCK11v0wspME/mafAxmtpSAZl5a63TGGYQoNGtJhbLNl3Ri8yaN3U+2NfO1mZVE9XWAKiH/bK+AGZBENRefFk5lnuNkZpDoWQD714gWwP41opptNoO4PMycqw01X6CzRlwOBXnWwQaMsi1JJCJLiQWFMNcURcayLQlmo2YdbGKMBqE+ZAwio41a2O45Fmtw5AfaYqaxGURBtdGzua7GElTSRIqRXtjsOacCoBxP1F2SPnbFb929MJ9ugU5TsuP6x4JfNp+ot7eXemdYKl6gBcl+lZ9PT27rXnDM5hFdf80ljLasrrUDtmawd/evW7oIRh4rCL3goM09pbTPnLRtHSqvqWPTYdQw9qRmSa33Qzp0jTy0atWWcGGr5wf9dOD2xMgLuqHW/685O8KOteAEzEMyidpxWUiF/RrRjByuxHNHiRemjc8beuFgkTCDOQAzArs50xQtxHTzh/jqC6JDz4WzD3YAI5/e/vKyp3Ibo7qFfZ5zGgew92clR0in5luM/j/56SkLKSK5CgAAAABJRU5ErkJggg==" alt="公勝保經" width="32" height="28">
+      <div class="brand-text">
       <h1>公勝保經｜差旅費一鍵報帳系統</h1>
       <div class="sub">原版母版套印（格線・浮水印 100% 不跑版）｜真實路網里程 &amp; eTag 實報實銷｜GitHub Pages 永久記憶</div>
+      </div>
     </div>
     <div class="header-actions">
-      <span class="save-badge" id="saveBadge">✅ 已自動儲存</span>
+      <span class="save-badge" id="saveBadge"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>已自動儲存</span>
       <button class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35)" onclick="exportBackupJSON()">匯出備份</button>
       <label class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);margin:0;cursor:pointer;">
         匯入備份<input type="file" accept=".json" style="display:none" onchange="importBackupJSON(event)">
@@ -448,11 +499,11 @@
   <div id="tab-trip" class="tab-panel active">
     <div class="card">
       <div id="editModeBanner" class="edit-banner">
-        <span id="editModeText">✏️ 正在編輯明細</span>
+        <span id="editModeText"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span>正在編輯明細</span></span>
         <button type="button" class="btn btn-outline btn-sm" onclick="cancelEdit()">取消編輯</button>
       </div>
       <h2>
-        <span>📝 新增 / 編輯出差行程</span>
+        <span><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>新增 / 編輯出差行程</span>
         <span style="font-size:0.78rem;font-weight:400;color:var(--muted)">輸入起訖點後自動呼叫真實路網帶入里程與國道交流道</span>
       </h2>
       <div class="grid g4">
@@ -503,23 +554,23 @@
       <div style="margin-top:12px;">
         <label>交通方式</label>
         <div class="chip-row" id="transportChips" style="margin-top:4px;">
-          <span class="chip transport-chip active" data-mode="car" onclick="setTransportMode('car')">🚗 自行開車</span>
-          <span class="chip transport-chip" data-mode="train" onclick="setTransportMode('train')">🚄 火車／高鐵</span>
-          <span class="chip transport-chip" data-mode="taxi" onclick="setTransportMode('taxi')">🚕 計程車</span>
-          <span class="chip transport-chip" data-mode="transit" onclick="setTransportMode('transit')">🚌 捷運／公車／客運</span>
-          <span class="chip transport-chip" data-mode="flight" onclick="setTransportMode('flight')">✈️ 飛機</span>
-          <span class="chip transport-chip" data-mode="mixed" onclick="setTransportMode('mixed')">🔀 混合（開車＋其他交通）</span>
+          <span class="chip transport-chip active" data-mode="car" onclick="setTransportMode('car')"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg> 自行開車</span>
+          <span class="chip transport-chip" data-mode="train" onclick="setTransportMode('train')"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/></svg> 火車／高鐵</span>
+          <span class="chip transport-chip" data-mode="taxi" onclick="setTransportMode('taxi')"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2h4"/><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg> 計程車</span>
+          <span class="chip transport-chip" data-mode="transit" onclick="setTransportMode('transit')"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg> 捷運／公車／客運</span>
+          <span class="chip transport-chip" data-mode="flight" onclick="setTransportMode('flight')"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg> 飛機</span>
+          <span class="chip transport-chip" data-mode="mixed" onclick="setTransportMode('mixed')"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg> 混合（開車＋其他交通）</span>
         </div>
         <div id="transportHint" style="font-size:0.76rem;color:var(--muted);margin-top:4px;">自行開車：規劃路線後自動帶入里程、油資與 eTag 試算。</div>
       </div>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;">
-        <button id="btnCalcRoute" class="btn btn-primary" onclick="calcRouteAndFill()">🗺️ 自動規劃路線並帶入里程 / 交流道</button>
+        <button id="btnCalcRoute" class="btn btn-primary" onclick="calcRouteAndFill()"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>自動規劃路線並帶入里程 / 交流道</button>
         <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:0.86rem;">
           <input type="checkbox" id="fRoundTrip" checked onchange="onRoundTripToggle()" style="width:auto;">
           計算來回（×2）
         </label>
-        <button id="btnCaptureVoucher" class="btn btn-outline btn-sm" onclick="captureMapVoucher()">📸 一鍵產生路線與 eTag 試算證明圖</button>
+        <button id="btnCaptureVoucher" class="btn btn-outline btn-sm" onclick="captureMapVoucher()"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>一鍵產生路線與 eTag 試算證明圖</button>
       </div>
 
       <div id="routeStatus" class="status-bar">尚未規劃路線。輸入「出發地」與「目的地」後將自動計算真實公路里程與最近國道交流道。</div>
@@ -590,28 +641,31 @@
         </div>
         <div>
           <label>備註說明（自動帶入 eTag 區間與里程，供 Excel A20）</label>
-          <input type="text" id="fNote" placeholder="可自動產生或手動編輯">
+          <textarea id="fNote" rows="2" placeholder="可自動產生或手動編輯" oninput="autoGrowNote()"></textarea>
         </div>
       </div>
 
       <div id="tripVoucherPanel" class="voucher-panel">
         <div class="voucher-panel-head">
-          <div style="font-weight:700;font-size:0.88rem;color:var(--primary);">🧾 本筆憑證證明（eTag 試算證明／遠通官方截圖／車票收據）</div>
+          <div class="voucher-title">
+            <div class="voucher-title-main"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>本筆憑證證明</div>
+            <div class="voucher-title-sub">eTag 試算證明／遠通官方截圖／車票收據</div>
+          </div>
           <div class="voucher-links">
-            <a href="https://fare.fetc.net.tw/Custom.aspx" target="_blank" rel="noopener">🔗 遠通電收官方試算頁</a>
+            <a href="https://fare.fetc.net.tw/Custom.aspx" target="_blank" rel="noopener"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>遠通電收官方試算頁</a>
             <span style="color:#cbd5e1">|</span>
-            <a href="https://www.freeway.gov.tw/" target="_blank" rel="noopener">🔗 高公局官網</a>
+            <a href="https://www.freeway.gov.tw/" target="_blank" rel="noopener"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>高公局官網</a>
           </div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <button type="button" id="btnCaptureVoucher2" class="btn btn-primary btn-sm" onclick="captureMapVoucher()">📸 產生路線與 eTag 試算證明圖</button>
+        <div class="voucher-controls">
+          <button type="button" id="btnCaptureVoucher2" class="btn btn-primary btn-sm" onclick="captureMapVoucher()"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>產生路線與 eTag 試算證明圖</button>
           <select id="tripVoucherCategory" style="width:auto;padding:5px 8px;font-size:0.8rem;">
             <option value="etag_official">eTag 官方扣款截圖</option>
             <option value="receipt">車票／收據／發票</option>
             <option value="other">其他佐證</option>
           </select>
-          <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;">
-            📤 上傳本筆憑證（JPG/PNG/PDF）
+          <label class="btn btn-outline btn-sm voucher-upload-btn" style="margin:0;cursor:pointer;">
+            <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>上傳本筆憑證（JPG/PNG/PDF）
             <input type="file" id="tripVoucherFileInput" multiple accept="image/*,.pdf" style="display:none" onchange="handleTripVoucherFiles(event.target.files)">
           </label>
         </div>
@@ -620,7 +674,7 @@
       </div>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
-        <button id="btnSaveTrip" class="btn btn-success" onclick="saveTrip()">➕ 加入本期差旅明細</button>
+        <button id="btnSaveTrip" class="btn btn-success" onclick="saveTrip()"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg>加入本期差旅明細</button>
         <button id="btnCancelEdit" class="btn btn-outline" style="display:none;" onclick="cancelEdit()">取消編輯</button>
         <button class="btn btn-outline" onclick="clearTripForm(true)">清空表單</button>
       </div>
@@ -631,7 +685,7 @@
   <div id="tab-list" class="tab-panel">
     <div class="card">
       <h2>
-        <span>📋 本期出差旅費明細</span>
+        <span><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>本期出差旅費明細</span>
         <span class="summary-pill">合計：<span id="listTotalAmount">0</span> 元</span>
       </h2>
       <div class="grid g4" style="margin-bottom:12px;">
@@ -683,11 +737,11 @@
   <div id="tab-att" class="tab-panel">
     <div class="card">
       <h2>
-        <span>📎 憑證附件夾帶（自動存於 IndexedDB，重整不遺失）</span>
+        <span><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>憑證附件夾帶（自動存於 IndexedDB，重整不遺失）</span>
         <span style="font-size:0.78rem;font-weight:400;color:var(--muted)">支援 JPG / PNG / PDF 多頁自動轉圖 / Ctrl+V 貼上截圖</span>
       </h2>
       <div class="drop-zone" id="dropZone" onclick="document.getElementById('attFileInput').click()">
-        <div style="font-size:1.4rem;margin-bottom:4px;">📤</div>
+        <div class="drop-ico"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg></div>
         <div style="font-weight:600;color:var(--primary)">點擊選擇檔案 / 拍照，或直接將圖片 / PDF 拖曳至此</div>
         <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">支援直接按 Ctrl+V（Mac: Cmd+V）貼上螢幕截圖</div>
         <input type="file" id="attFileInput" multiple accept="image/*,.pdf" style="display:none" onchange="handleAttFiles(event.target.files)">
@@ -697,26 +751,26 @@
         <div>
           <label>排版模式（最省紙自動縮放）</label>
           <select id="layoutMode" onchange="saveLayoutPrefs(); renderAttachmentPreview();">
-            <option value="smart">🤖 智慧最省紙（長發票3欄 / 截圖2欄）</option>
-            <option value="compact">🗜️ 極致省紙（每頁最多 9 張）</option>
-            <option value="standard">🔍 標準清晰（每頁 4 張 2×2）</option>
+            <option value="smart">智慧最省紙（長發票3欄 / 截圖2欄）</option>
+            <option value="compact">極致省紙（每頁最多 9 張）</option>
+            <option value="standard">標準清晰（每頁 4 張 2×2）</option>
           </select>
         </div>
         <div>
           <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
             <input type="checkbox" id="optAutoTrim" checked onchange="saveLayoutPrefs(); renderAttachmentPreview();" style="width:auto;">
-            ✂️ 自動裁切多餘白邊
+            <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg> 自動裁切多餘白邊
           </label>
         </div>
         <div>
           <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
             <input type="checkbox" id="optEnhanceText" checked onchange="saveLayoutPrefs(); renderAttachmentPreview();" style="width:auto;">
-            🔍 發票/收據字體清晰增強
+            <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> 發票/收據字體清晰增強
           </label>
         </div>
         <div style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" onclick="downloadVouchersZip()">📦 下載憑證包 (ZIP)</button>
-          <button class="btn btn-outline btn-sm" onclick="printReportAndVouchers()">🖨️ 列印 / 存 PDF</button>
+          <button class="btn btn-primary btn-sm" onclick="downloadVouchersZip()"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>下載憑證包 (ZIP)</button>
+          <button class="btn btn-outline btn-sm" onclick="printReportAndVouchers()"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>列印 / 存 PDF</button>
           <button class="btn btn-danger btn-sm" onclick="clearAllAttachments()">清空附件</button>
         </div>
       </div>
@@ -726,7 +780,7 @@
 
     <div class="card">
       <h2>
-        <span>📄 A4 省紙排版即時預覽（輸出 300 DPI，自動去除公勝浮水印避免蓋字）</span>
+        <span><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>A4 省紙排版即時預覽（輸出 300 DPI，自動去除公勝浮水印避免蓋字）</span>
         <span class="summary-pill" id="attPageInfo">0 頁</span>
       </h2>
       <div id="attPreviewArea" style="text-align:center;color:var(--muted);padding:16px;">目前尚未夾帶任何憑證附件。</div>
@@ -736,20 +790,20 @@
   <!-- TAB 4: 報表預覽 & 一鍵匯出 -->
   <div id="tab-export" class="tab-panel">
     <div class="export-bar">
-      <button class="btn btn-primary" onclick="downloadExcel()">📊 下載公司原版 Excel《出差旅費報告表》</button>
-      <button class="btn btn-accent" onclick="downloadWord(true)">📄 下載 Word《請款單＋省紙憑證附件》</button>
-      <button class="btn btn-outline" onclick="downloadWord(false)">📎 僅下載 Word《省紙憑證附件》</button>
-      <button class="btn btn-success" onclick="downloadVouchersZip()">📦 下載全部憑證包 (ZIP)</button>
-      <button class="btn btn-outline" onclick="printReportAndVouchers()">🖨️ 列印 / 另存 PDF 報表與憑證</button>
+      <button class="btn btn-primary" onclick="downloadExcel()"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 9v12"/><path d="M15 9v12"/></svg>下載公司原版 Excel《出差旅費報告表》</button>
+      <button class="btn btn-accent" onclick="downloadWord(true)"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>下載 Word《請款單＋省紙憑證附件》</button>
+      <button class="btn btn-outline" onclick="downloadWord(false)"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>僅下載 Word《省紙憑證附件》</button>
+      <button class="btn btn-success" onclick="downloadVouchersZip()"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>下載全部憑證包 (ZIP)</button>
+      <button class="btn btn-outline" onclick="printReportAndVouchers()"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>列印 / 另存 PDF 報表與憑證</button>
     </div>
 
     <div class="card" style="margin-top:14px;">
-      <h2><span>📊 公司原版 Excel 16 欄即時預覽</span></h2>
+      <h2><span><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 9v12"/><path d="M15 9v12"/></svg>公司原版 Excel 16 欄即時預覽</span></h2>
       <div class="table-wrap" id="excelPreviewBox"></div>
     </div>
 
     <div class="card">
-      <h2><span>📄 公司原版 Word《請款單》即時預覽</span></h2>
+      <h2><span><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>公司原版 Word《請款單》即時預覽</span></h2>
       <div id="wordPreviewBox" style="max-width:760px;margin:0 auto;border:1px solid #cbd5e1;padding:18px;background:#fff;"></div>
     </div>
   </div>
@@ -757,7 +811,7 @@
   <!-- TAB 5: 基本資料與費率 -->
   <div id="tab-profile" class="tab-panel">
     <div class="card">
-      <h2><span>👤 個人基本資料（已預設胡峻業，修改後自動記憶）</span></h2>
+      <h2><span><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>個人基本資料（已預設胡峻業，修改後自動記憶）</span></h2>
       <div class="grid g3">
         <div>
           <label>出差人姓名</label>
@@ -814,8 +868,8 @@
     <div class="img-modal-head">
       <span id="imgModalTitle" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">憑證預覽</span>
       <div style="display:flex;gap:6px;">
-        <button type="button" class="btn btn-sm btn-outline" style="background:#fff;color:var(--primary);" id="imgModalDl">⬇ 下載原圖</button>
-        <button type="button" class="btn btn-sm btn-danger" onclick="closeImgModal()">✕ 關閉</button>
+        <button type="button" class="btn btn-sm btn-outline" style="background:#fff;color:var(--primary);" id="imgModalDl"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>下載原圖</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="closeImgModal()"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>關閉</button>
       </div>
     </div>
     <div class="img-modal-body"><img id="imgModalImg" src="" alt="憑證預覽"></div>
@@ -825,6 +879,39 @@
 <div class="toast" id="toast"></div>
 
 <script>
+// ===== v5 視覺精修：單色 SVG 線條圖示（Lucide 風格，inline，無外部依賴）=====
+const UI_ICON_PATHS = {"plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"/>", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/>", "link": "<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>", "package": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\"/><path d=\"m7.5 4.27 9 5.15\"/>", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"/><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"/><path d=\"M12 17.5v-11\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "filetext": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "sheet": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/><path d=\"M9 9v12\"/><path d=\"M15 9v12\"/>", "clip": "<path d=\"m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48\"/>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>", "train": "<rect width=\"16\" height=\"16\" x=\"4\" y=\"3\" rx=\"2\"/><path d=\"M4 11h16\"/><path d=\"M12 3v8\"/><path d=\"m8 19-2 3\"/><path d=\"m18 22-2-3\"/><path d=\"M8 15h.01\"/><path d=\"M16 15h.01\"/>", "taxi": "<path d=\"M10 2h4\"/><path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\"/><path d=\"M7 14h.01\"/><path d=\"M17 14h.01\"/><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\"/><path d=\"M5 18v2\"/><path d=\"M19 18v2\"/>", "bus": "<path d=\"M8 6v6\"/><path d=\"M15 6v6\"/><path d=\"M2 12h19.6\"/><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/><path d=\"M9 18h5\"/><circle cx=\"16\" cy=\"18\" r=\"2\"/>", "plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>", "shuffle": "<path d=\"M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 6h1.9c1.5 0 2.9.9 3.6 2.2\"/><path d=\"M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8\"/><path d=\"m18 14 4 4-4 4\"/>", "checkcircle": "<path d=\"M21.801 10A10 10 0 1 1 17 3.335\"/><path d=\"m9 11 3 3L22 4\"/>", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M8.12 8.12 12 12\"/><path d=\"M20 4 8.12 15.88\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M14.8 14.8 20 20\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "bot": "<path d=\"M12 8V4H8\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"/><path d=\"M2 14h2\"/><path d=\"M20 14h2\"/><path d=\"M15 13v2\"/><path d=\"M9 13v2\"/>", "list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>"};
+function uiIcon(name) {
+  return '<svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (UI_ICON_PATHS[name] || "") + '</svg>';
+}
+function escapeHtmlText(t) {
+  return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function setBtnIconLabel(el, icon, text) {
+  if (!el) return;
+  el.innerHTML = uiIcon(icon) + escapeHtmlText(text);
+}
+const GS_LOGO_GOLD = "data:image/png;base64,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";
+let gsLogoImgPromise = null;
+function loadGsLogo() {
+  if (!gsLogoImgPromise) {
+    gsLogoImgPromise = new Promise((res) => {
+      const img = new Image();
+      img.onload = () => res(img);
+      img.onerror = () => res(null);
+      img.src = GS_LOGO_GOLD;
+    });
+  }
+  return gsLogoImgPromise;
+}
+// 備註改為 2 行 textarea：內容較長時自動增高，避免手機版看不到完整交流道（rows=2 為最小高度）
+function autoGrowNote() {
+  const n = document.getElementById("fNote");
+  if (!n || n.tagName !== "TEXTAREA") return;
+  n.style.height = "auto";
+  if (n.scrollHeight > 0) n.style.height = (n.scrollHeight + 2) + "px";
+}
+function fmtSlashDate(d) { return String(d || "").replace(/-/g, "/"); }
 // =========================================================================
 // 1. 嵌入公司原版母版 (Base64) - 格線、註解、浮水印 100% 原汁原味
 // =========================================================================
@@ -962,9 +1049,9 @@ function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     const t = new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    document.getElementById("saveBadge").textContent = "✅ 已儲存 " + t;
+    document.getElementById("saveBadge").innerHTML = uiIcon("checkcircle") + escapeHtmlText("已儲存 " + t);
   } catch (e) {
-    document.getElementById("saveBadge").textContent = "⚠️ 儲存空間不足";
+    document.getElementById("saveBadge").innerHTML = uiIcon("alert") + "儲存空間不足";
   }
 }
 
@@ -1342,7 +1429,7 @@ function syncTransportUI() {
   const rt = document.getElementById("fRoundTrip");
   rt.disabled = !driving;
   const btnRoute = document.getElementById("btnCalcRoute");
-  if (btnRoute) btnRoute.textContent = driving ? "🗺️ 自動規劃路線並帶入里程 / 交流道" : "🗺️ 查詢兩地參考距離（不帶入開車費用）";
+  if (btnRoute) setBtnIconLabel(btnRoute, "map", driving ? "自動規劃路線並帶入里程 / 交流道" : "查詢兩地參考距離（不帶入開車費用）");
   ["btnCaptureVoucher", "btnCaptureVoucher2"].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = !driving; });
   const hint = document.getElementById("transportHint");
   if (transportMode === "car") hint.textContent = "自行開車：規劃路線後自動帶入里程、油資與 eTag 試算。";
@@ -1424,11 +1511,13 @@ function updateNoteDraft() {
     // 非開車：備註不寫 eTag 與里程；若原自動備註只剩開車內容則清空
     const cur = document.getElementById("fNote").value;
     if (/eTag |自用車里程/.test(cur)) document.getElementById("fNote").value = "";
+    autoGrowNote();
     return;
   }
   if (onR && offR && etag > 0) parts.push(`${dStr} eTag ${onR}→${offR} ${etag}元`);
   if (km > 0) parts.push(`${dStr} 自用車里程：${km} 公里（使用者填寫，非自動核銷計價）`);
   document.getElementById("fNote").value = parts.join("；");
+  autoGrowNote();
 }
 
 // 一鍵產生正式路線與 eTag 試算證明圖（1200x760 高解析 PNG，含高公局計費明細、真實地圖圖磚 CORS 安全載入＋失敗降級路線卡）
@@ -1519,18 +1608,18 @@ async function drawRouteMapBox(ctx, bx, by, bw, bh, route, fromQ, toQ, onR, offR
             return { x: bx + (pt.x - left), y: by + (pt.y - top) };
           };
           ctx.lineCap = "round"; ctx.lineJoin = "round";
-          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 9; ctx.beginPath();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 7; ctx.beginPath();
           route.routeCoords.forEach((c, idx) => { const p = toXY(c[0], c[1]); if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
           ctx.stroke();
-          ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 5; ctx.beginPath();
+          ctx.strokeStyle = "#1E40AF"; ctx.lineWidth = 3.5; ctx.beginPath();
           route.routeCoords.forEach((c, idx) => { const p = toXY(c[0], c[1]); if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
           ctx.stroke();
           const pS = toXY(route.pFrom.lat, route.pFrom.lng);
           const pE = toXY(route.pTo.lat, route.pTo.lng);
           [[pS, "#15803d", "起"], [pE, "#dc2626", "訖"]].forEach(([pt, col, lbl]) => {
-            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(pt.x, pt.y, 13, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.stroke();
-            ctx.fillStyle = "#fff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(lbl, pt.x, pt.y + 5);
+            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
+            ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(lbl, pt.x, pt.y + 4);
           });
           ctx.textAlign = "left";
           ctx.fillStyle = "rgba(255,255,255,0.88)"; ctx.fillRect(bx + bw - 165, by + bh - 24, 165, 24);
@@ -1551,7 +1640,7 @@ async function drawRouteMapBox(ctx, bx, by, bw, bh, route, fromQ, toQ, onR, offR
       const minLat = Math.min(...lats), maxLat = Math.max(...lats), minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
       const pad = 54, w = bw - pad * 2, h = bh - pad * 2 - 36;
       const sx = maxLng - minLng || 0.01, sy = maxLat - minLat || 0.01;
-      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.beginPath();
+      ctx.strokeStyle = "#1E40AF"; ctx.lineWidth = 4.5; ctx.lineCap = "round"; ctx.beginPath();
       route.routeCoords.forEach((c, i) => {
         const px = bx + pad + ((c[1] - minLng) / sx) * w;
         const py = by + 36 + pad + (1 - (c[0] - minLat) / sy) * h;
@@ -1561,16 +1650,18 @@ async function drawRouteMapBox(ctx, bx, by, bw, bh, route, fromQ, toQ, onR, offR
       const pS = { x: bx + pad + ((route.pFrom.lng - minLng) / sx) * w, y: by + 36 + pad + (1 - (route.pFrom.lat - minLat) / sy) * h };
       const pE = { x: bx + pad + ((route.pTo.lng - minLng) / sx) * w, y: by + 36 + pad + (1 - (route.pTo.lat - minLat) / sy) * h };
       [[pS, "#15803d", "起"], [pE, "#dc2626", "訖"]].forEach(([pt, col, lbl]) => {
-        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(pt.x, pt.y, 13, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#fff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(lbl, pt.x, pt.y + 5);
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(lbl, pt.x, pt.y + 4);
       });
       ctx.textAlign = "left";
     } else {
-      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 6; ctx.beginPath();
+      ctx.strokeStyle = "#1E40AF"; ctx.lineWidth = 4.5; ctx.beginPath();
       ctx.moveTo(bx + 70, by + 130); ctx.bezierCurveTo(bx + 200, by + 130, bx + 260, by + 330, bx + bw - 70, by + 330); ctx.stroke();
       [[bx + 70, by + 130, "#15803d", "起"], [bx + bw - 70, by + 330, "#dc2626", "訖"]].forEach(([x, y, col, lbl]) => {
-        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#fff"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText(lbl, x, y + 5);
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = "#fff"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(lbl, x, y + 4);
       });
       ctx.textAlign = "left";
     }
@@ -1613,8 +1704,15 @@ async function captureMapVoucher(opts) {
 
   // 標題列
   ctx.fillStyle = "#1a3a6c"; ctx.fillRect(12, 12, cv.width - 24, 72);
+  let titleX = 36;
+  const gsLogo = await loadGsLogo();
+  if (gsLogo && gsLogo.naturalHeight) {
+    const lh = 36, lw = Math.round(gsLogo.naturalWidth * lh / gsLogo.naturalHeight);
+    ctx.drawImage(gsLogo, 34, 12 + (72 - lh) / 2, lw, lh);
+    titleX = 34 + lw + 12;
+  }
   ctx.fillStyle = "#ffffff"; ctx.font = "bold 28px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
-  ctx.fillText("公勝保經｜差旅路線與 eTag 通行費試算證明", 36, 58);
+  ctx.fillText("公勝保經｜差旅路線與 eTag 通行費試算證明", titleX, 58);
   ctx.font = "16px sans-serif"; ctx.textAlign = "right";
   ctx.fillText("單據編號：" + docNo, cv.width - 34, 54);
   ctx.textAlign = "left";
@@ -1626,7 +1724,7 @@ async function captureMapVoucher(opts) {
   y = drawWrappedText(ctx, `路線：${fromQ} → ${toQ}`, lx, y, maxW, 32, 2) + 8;
 
   ctx.font = "19px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"; ctx.fillStyle = "#334155";
-  const dateStr = sd + (ed && ed !== sd ? " ～ " + ed : "");
+  const dateStr = fmtSlashDate(sd) + (ed && ed !== sd ? " ～ " + fmtSlashDate(ed) : "");
   y = drawWrappedText(ctx, `出差人：${state.profile.name || ""}（${state.profile.dept || ""}／${state.profile.title || ""}）`, lx, y, maxW, 28, 1) + 4;
   y = drawWrappedText(ctx, `出差日期：${dateStr}（${modeText}）`, lx, y, maxW, 28, 2) + 4;
   y = drawWrappedText(ctx, `上交流道：${onR}`, lx, y, maxW, 28, 1) + 2;
@@ -1641,7 +1739,8 @@ async function captureMapVoucher(opts) {
   ctx.fillStyle = "#1a3a6c"; ctx.font = "bold 18px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
   ctx.fillText("高公局小型車計程費率試算明細", lx + 16, boxY + 32);
   ctx.fillStyle = "#475569"; ctx.font = "15px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
-  drawWrappedText(ctx, "規則：每日前 20km 免費（扣抵 24 元）｜20–200km 1.2 元/km｜超過 200km 0.9 元/km｜eTag 足額扣款 9 折", lx + 16, boxY + 58, maxW - 32, 22, 2);
+  ctx.fillText("規則：每日前 20km 免費（扣抵 24 元）", lx + 16, boxY + 58);
+  ctx.fillText("20–200km 1.2 元/km｜超過 200km 0.9 元/km｜eTag 足額扣款 9 折", lx + 16, boxY + 80);
   ctx.fillStyle = "#1e293b"; ctx.font = "18px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
   ctx.fillText(`牌價試算：NT$ ${est.std.toLocaleString("en-US")} 元　｜　eTag 9折試算：NT$ ${est.disc90.toLocaleString("en-US")} 元`, lx + 16, boxY + 124);
   ctx.fillStyle = "#fff7ed"; ctx.fillRect(lx + 14, boxY + 144, maxW - 28, 72);
@@ -1772,6 +1871,7 @@ function editTrip(id, focusVoucher) {
   document.getElementById("fMisc").value = t.misc ? String(t.misc) : "";
   document.getElementById("fSummary").value = t.summary || "";
   document.getElementById("fNote").value = t.note || "";
+  autoGrowNote();
 
   // 保留原本儲存的 eTag（不自動覆蓋）
   const kmNum = Number(t.km) || 0;
@@ -1788,10 +1888,10 @@ function editTrip(id, focusVoucher) {
   const legacyConflict = !t.transport && (Number(t.train) || 0) > 0 && ((Number(t.oil) || 0) > 0 || (Number(t.etag) || 0) > 0);
   const banner = document.getElementById("editModeBanner");
   const bText = document.getElementById("editModeText");
-  bText.textContent = `✏️ 正在編輯第 ${idx + 1} 筆明細（${t.startDate || ""} ${t.from || ""}→${t.to || ""}）`
-    + (legacyConflict ? "｜⚠️ 此筆舊資料同時含高鐵與開車油資，若實際搭高鐵請點「🚄 火車／高鐵」再按儲存修改" : "");
+  bText.innerHTML = uiIcon("pencil") + "<span>" + escapeHtmlText(`正在編輯第 ${idx + 1} 筆明細（${t.startDate || ""} ${t.from || ""}→${t.to || ""}）`
+    + (legacyConflict ? "｜此筆舊資料同時含高鐵與開車油資，若實際搭高鐵請點「火車／高鐵」再按儲存修改" : "")) + "</span>";
   banner.classList.add("show");
-  document.getElementById("btnSaveTrip").textContent = "💾 儲存修改";
+  setBtnIconLabel(document.getElementById("btnSaveTrip"), "save", "儲存修改");
   document.getElementById("btnCancelEdit").style.display = "inline-flex";
 
   switchTab("tab-trip");
@@ -1806,7 +1906,7 @@ function editTrip(id, focusVoucher) {
 function cancelEdit(silent) {
   editingTripId = null;
   document.getElementById("editModeBanner").classList.remove("show");
-  document.getElementById("btnSaveTrip").textContent = "➕ 加入本期差旅明細";
+  setBtnIconLabel(document.getElementById("btnSaveTrip"), "plus", "加入本期差旅明細");
   document.getElementById("btnCancelEdit").style.display = "none";
   clearTripForm(false);
   if (!silent) toast("已取消編輯");
@@ -1862,7 +1962,7 @@ function saveTrip() {
     else state.trips.push(trip);
     editingTripId = null;
     document.getElementById("editModeBanner").classList.remove("show");
-    document.getElementById("btnSaveTrip").textContent = "➕ 加入本期差旅明細";
+    setBtnIconLabel(document.getElementById("btnSaveTrip"), "plus", "加入本期差旅明細");
     document.getElementById("btnCancelEdit").style.display = "none";
     saveState();
     renderAll();
@@ -1925,6 +2025,7 @@ async function clearTripForm(purgeDraftVouchers) {
   ["fTo","fOnRamp","fOffRamp","fKm","fOilFee","fEtagFee","fTrain","fTaxi","fFlight","fTransOther","fHotel","fMeal","fMisc","fSummary","fNote"].forEach(id => {
     document.getElementById(id).value = "";
   });
+  autoGrowNote();
   document.getElementById("etagSuggest").innerHTML = "";
   etagAutoFilled = true;
   lastEtagEst = null;
@@ -2084,7 +2185,7 @@ function renderTripVouchers() {
       <img src="${a.dataUrl}" alt="" onclick="openImgModal('${a.id}')">
       <div style="font-size:0.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeXml(a.name)}">${escapeXml(a.name)}</div>
       <div class="v-actions">
-        <button type="button" class="btn btn-outline btn-sm" onclick="downloadAttachment('${a.id}')">⬇ 下載</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="downloadAttachment('${a.id}')"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>下載</button>
         <button type="button" class="btn btn-danger btn-sm" onclick="removeAttachment('${a.id}')">刪除</button>
       </div>
     </div>`;
@@ -2368,7 +2469,7 @@ function renderAttachments() {
       <img src="${a.dataUrl}" alt="" style="cursor:zoom-in;" onclick="openImgModal('${a.id}')">
       <div style="font-size:0.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeXml(a.name)}">${escapeXml(a.name)}</div>
       <div class="v-actions">
-        <button class="btn btn-outline btn-sm" onclick="downloadAttachment('${a.id}')">⬇ 下載</button>
+        <button class="btn btn-outline btn-sm" onclick="downloadAttachment('${a.id}')"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>下載</button>
         <button class="btn btn-danger btn-sm" onclick="removeAttachment('${a.id}')">刪除</button>
       </div>
     </div>`;
@@ -2759,10 +2860,10 @@ function renderAll() {
         const vs = getTripVouchers(t.id);
         const hasEtag = hasEtagProof(t.id);
         if ((Number(t.etag) || 0) > 0 && !hasEtag) {
-          return `<button type="button" class="badge-warn" title="點此補產生或上傳 eTag 證明" onclick="editTrip('${t.id}', true)">⚠️ 缺eTag證明</button>`;
+          return `<button type="button" class="badge-warn" title="點此補產生或上傳 eTag 證明" onclick="editTrip('${t.id}', true)"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>缺eTag證明</button>`;
         }
-        if (hasEtag) return `<span class="badge-ok" style="cursor:pointer;" onclick="editTrip('${t.id}', true)">✅ eTag證明(${vs.length})</span>`;
-        if (vs.length) return `<span class="badge-ok" style="cursor:pointer;" onclick="editTrip('${t.id}', true)">📎 憑證(${vs.length})</span>`;
+        if (hasEtag) return `<span class="badge-ok" style="cursor:pointer;" onclick="editTrip('${t.id}', true)"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>eTag證明(${vs.length})</span>`;
+        if (vs.length) return `<span class="badge-ok" style="cursor:pointer;" onclick="editTrip('${t.id}', true)"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>憑證(${vs.length})</span>`;
         return `<span class="badge-muted">—</span>`;
       })()}</td>
       <td class="center"><div class="op-btns"><button class="btn btn-outline btn-sm" onclick="editTrip('${t.id}')">編輯</button><button class="btn btn-danger btn-sm" onclick="deleteTrip('${t.id}')">刪除</button></div></td>
@@ -2929,6 +3030,7 @@ window.addEventListener("unhandledrejection", (e) => {
 });
 
 // 啟動初始化
+window.addEventListener("resize", () => autoGrowNote());
 window.addEventListener("DOMContentLoaded", async () => {
   loadState();
   syncProfileToUI();
