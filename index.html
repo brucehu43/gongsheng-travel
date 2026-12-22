@@ -283,6 +283,138 @@
   }
   .transport-chip.active { background: var(--primary, #1a3a6c); color: #fff; border-color: var(--primary, #1a3a6c); font-weight: 600; }
   .drive-disabled { opacity: 0.55; }
+
+  .edit-banner {
+    display: none;
+    background: #fef3c7;
+    border: 1.5px solid #f59e0b;
+    color: #92400e;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .edit-banner.show { display: flex; }
+  .voucher-panel {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+  }
+  .voucher-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .voucher-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.78rem; }
+  .voucher-links a { color: var(--primary-light); text-decoration: none; font-weight: 600; }
+  .voucher-links a:hover { text-decoration: underline; }
+  .voucher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .voucher-card {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .voucher-card img {
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: zoom-in;
+    background: #f1f5f9;
+  }
+  .v-cat {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+    align-self: flex-start;
+  }
+  .v-cat.cat-etag { background: #fef3c7; color: #92400e; }
+  .v-cat.cat-official { background: #dcfce7; color: #166534; }
+  .v-actions { display: flex; gap: 4px; margin-top: 2px; }
+  .v-actions button { flex: 1; padding: 3px 6px; font-size: 0.72rem; }
+  .badge-ok, .badge-warn, .badge-muted {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-ok { background: #dcfce7; color: #166534; }
+  .badge-warn { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; cursor: pointer; }
+  .badge-warn:hover { background: #fecaca; }
+  .badge-muted { background: #f1f5f9; color: #64748b; }
+  .op-btns { display: inline-flex; gap: 5px; justify-content: center; flex-wrap: nowrap; }
+  .img-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.82);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .img-modal.show { display: flex; }
+  .img-modal-box {
+    background: #fff;
+    border-radius: 12px;
+    max-width: 96vw;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .img-modal-head {
+    padding: 10px 14px;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.88rem;
+  }
+  .img-modal-body { padding: 10px; overflow: auto; text-align: center; background: #f8fafc; }
+  .img-modal-body img { max-width: 100%; max-height: 78vh; border: 1px solid #cbd5e1; background: #fff; }
+  #printArea { display: none; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    header, .container, .toast, .img-modal { display: none !important; }
+    #printArea { display: block !important; color: #000; font-size: 12px; }
+    #printArea h2 { font-size: 16px; text-align: center; margin: 0 0 6px; }
+    #printArea .p-meta { font-size: 12px; margin-bottom: 8px; }
+    #printArea table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 11px; }
+    #printArea th, #printArea td { border: 1px solid #333; padding: 4px 6px; }
+    #printArea .p-voucher { page-break-inside: avoid; break-inside: avoid; margin: 12px 0; border: 1px solid #94a3b8; padding: 8px; }
+    #printArea .p-voucher-cap { font-weight: 700; margin-bottom: 6px; font-size: 12px; }
+    #printArea .p-voucher img { max-width: 100%; max-height: 230mm; display: block; margin: 0 auto; }
+  }
 </style>
 </head>
 <body>
@@ -315,6 +447,10 @@
   <!-- TAB 1: 新增行程 & 地圖 -->
   <div id="tab-trip" class="tab-panel active">
     <div class="card">
+      <div id="editModeBanner" class="edit-banner">
+        <span id="editModeText">✏️ 正在編輯明細</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="cancelEdit()">取消編輯</button>
+      </div>
       <h2>
         <span>📝 新增 / 編輯出差行程</span>
         <span style="font-size:0.78rem;font-weight:400;color:var(--muted)">輸入起訖點後自動呼叫真實路網帶入里程與國道交流道</span>
@@ -378,12 +514,12 @@
       </div>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;">
-        <button class="btn btn-primary" onclick="calcRouteAndFill()">🗺️ 自動規劃路線並帶入里程 / 交流道</button>
+        <button id="btnCalcRoute" class="btn btn-primary" onclick="calcRouteAndFill()">🗺️ 自動規劃路線並帶入里程 / 交流道</button>
         <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:0.86rem;">
           <input type="checkbox" id="fRoundTrip" checked onchange="onRoundTripToggle()" style="width:auto;">
           計算來回（×2）
         </label>
-        <button class="btn btn-outline btn-sm" onclick="captureMapVoucher()">📸 一鍵產生路線與 eTag 憑證圖</button>
+        <button id="btnCaptureVoucher" class="btn btn-outline btn-sm" onclick="captureMapVoucher()">📸 一鍵產生路線與 eTag 試算證明圖</button>
       </div>
 
       <div id="routeStatus" class="status-bar">尚未規劃路線。輸入「出發地」與「目的地」後將自動計算真實公路里程與最近國道交流道。</div>
@@ -458,9 +594,35 @@
         </div>
       </div>
 
+      <div id="tripVoucherPanel" class="voucher-panel">
+        <div class="voucher-panel-head">
+          <div style="font-weight:700;font-size:0.88rem;color:var(--primary);">🧾 本筆憑證證明（eTag 試算證明／遠通官方截圖／車票收據）</div>
+          <div class="voucher-links">
+            <a href="https://fare.fetc.net.tw/Custom.aspx" target="_blank" rel="noopener">🔗 遠通電收官方試算頁</a>
+            <span style="color:#cbd5e1">|</span>
+            <a href="https://www.freeway.gov.tw/" target="_blank" rel="noopener">🔗 高公局官網</a>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" id="btnCaptureVoucher2" class="btn btn-primary btn-sm" onclick="captureMapVoucher()">📸 產生路線與 eTag 試算證明圖</button>
+          <select id="tripVoucherCategory" style="width:auto;padding:5px 8px;font-size:0.8rem;">
+            <option value="etag_official">eTag 官方扣款截圖</option>
+            <option value="receipt">車票／收據／發票</option>
+            <option value="other">其他佐證</option>
+          </select>
+          <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;">
+            📤 上傳本筆憑證（JPG/PNG/PDF）
+            <input type="file" id="tripVoucherFileInput" multiple accept="image/*,.pdf" style="display:none" onchange="handleTripVoucherFiles(event.target.files)">
+          </label>
+        </div>
+        <div id="tripVoucherHint" style="font-size:0.75rem;color:var(--muted);margin-top:6px;">自行開車／混合申報 eTag 時，可一鍵產生試算證明圖，或至遠通電收查詢後上傳官方扣款截圖；憑證會隨本筆明細永久儲存並納入匯出。</div>
+        <div id="tripVoucherGrid" class="voucher-grid"></div>
+      </div>
+
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
-        <button class="btn btn-success" onclick="saveTrip()">➕ 加入本期差旅明細</button>
-        <button class="btn btn-outline" onclick="clearTripForm()">清空表單</button>
+        <button id="btnSaveTrip" class="btn btn-success" onclick="saveTrip()">➕ 加入本期差旅明細</button>
+        <button id="btnCancelEdit" class="btn btn-outline" style="display:none;" onclick="cancelEdit()">取消編輯</button>
+        <button class="btn btn-outline" onclick="clearTripForm(true)">清空表單</button>
       </div>
     </div>
   </div>
@@ -503,6 +665,7 @@
               <th class="num">其他交通</th>
               <th class="num">宿/膳/雜</th>
               <th class="num">合計</th>
+              <th class="center">憑證證明</th>
               <th class="center">操作</th>
             </tr>
           </thead>
@@ -551,7 +714,9 @@
             🔍 發票/收據字體清晰增強
           </label>
         </div>
-        <div style="text-align:right;">
+        <div style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="downloadVouchersZip()">📦 下載憑證包 (ZIP)</button>
+          <button class="btn btn-outline btn-sm" onclick="printReportAndVouchers()">🖨️ 列印 / 存 PDF</button>
           <button class="btn btn-danger btn-sm" onclick="clearAllAttachments()">清空附件</button>
         </div>
       </div>
@@ -574,6 +739,8 @@
       <button class="btn btn-primary" onclick="downloadExcel()">📊 下載公司原版 Excel《出差旅費報告表》</button>
       <button class="btn btn-accent" onclick="downloadWord(true)">📄 下載 Word《請款單＋省紙憑證附件》</button>
       <button class="btn btn-outline" onclick="downloadWord(false)">📎 僅下載 Word《省紙憑證附件》</button>
+      <button class="btn btn-success" onclick="downloadVouchersZip()">📦 下載全部憑證包 (ZIP)</button>
+      <button class="btn btn-outline" onclick="printReportAndVouchers()">🖨️ 列印 / 另存 PDF 報表與憑證</button>
     </div>
 
     <div class="card" style="margin-top:14px;">
@@ -642,6 +809,19 @@
   </div>
 </div>
 
+<div id="imgModal" class="img-modal" onclick="if(event.target===this) closeImgModal()">
+  <div class="img-modal-box">
+    <div class="img-modal-head">
+      <span id="imgModalTitle" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">憑證預覽</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-sm btn-outline" style="background:#fff;color:var(--primary);" id="imgModalDl">⬇ 下載原圖</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="closeImgModal()">✕ 關閉</button>
+      </div>
+    </div>
+    <div class="img-modal-body"><img id="imgModalImg" src="" alt="憑證預覽"></div>
+  </div>
+</div>
+<div id="printArea"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -756,6 +936,11 @@ let state = {
 };
 let attachments = []; // { id, name, dataUrl, width, height, addedAt }
 let currentRoute = null;
+let editingTripId = null;
+function newTripId() { return "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6); }
+let draftTripId = newTripId();
+function activeFormTripId() { return editingTripId || draftTripId; }
+const VOUCHER_CAT_LABELS = { etag_calc: "eTag 試算證明", etag_official: "eTag 官方截圖", receipt: "車票／收據", other: "其他佐證" };
 let transportMode = "car"; // car | train | taxi | transit | flight | mixed（開車＋其他交通）
 const TRANSPORT_LABELS = { car: "自行開車", train: "火車／高鐵", taxi: "計程車", transit: "捷運／公車／客運", flight: "飛機", mixed: "混合（開車＋其他交通）" };
 function isDrivingMode() { return transportMode === "car" || transportMode === "mixed"; }
@@ -1156,6 +1341,9 @@ function syncTransportUI() {
   });
   const rt = document.getElementById("fRoundTrip");
   rt.disabled = !driving;
+  const btnRoute = document.getElementById("btnCalcRoute");
+  if (btnRoute) btnRoute.textContent = driving ? "🗺️ 自動規劃路線並帶入里程 / 交流道" : "🗺️ 查詢兩地參考距離（不帶入開車費用）";
+  ["btnCaptureVoucher", "btnCaptureVoucher2"].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = !driving; });
   const hint = document.getElementById("transportHint");
   if (transportMode === "car") hint.textContent = "自行開車：規劃路線後自動帶入里程、油資與 eTag 試算。";
   else if (transportMode === "mixed") hint.textContent = "混合：保留開車里程、油資與 eTag 自動帶入，可同時填寫火車／高鐵、計程車等其他交通費。";
@@ -1243,89 +1431,386 @@ function updateNoteDraft() {
   document.getElementById("fNote").value = parts.join("；");
 }
 
-// 一鍵產生路線與 eTag 憑證圖（直接加入附件區）
-async function captureMapVoucher() {
-  if (!isDrivingMode()) { toast('目前交通方式為「' + TRANSPORT_LABELS[transportMode] + '」，不產生開車里程與 eTag 憑證圖'); return; }
+// 一鍵產生正式路線與 eTag 試算證明圖（1200x760 高解析 PNG，含高公局計費明細、真實地圖圖磚 CORS 安全載入＋失敗降級路線卡）
+function drawWrappedText(ctx, text, x, y, maxW, lineH, maxLines) {
+  const chars = Array.from(String(text || ""));
+  let line = "", lines = [];
+  for (const ch of chars) {
+    const test = line + ch;
+    if (ctx.measureText(test).width > maxW && line) {
+      lines.push(line);
+      line = ch;
+      if (maxLines && lines.length >= maxLines) break;
+    } else {
+      line = test;
+    }
+  }
+  if (line && (!maxLines || lines.length < maxLines)) lines.push(line);
+  if (maxLines && lines.length === maxLines && chars.length > lines.join("").length) {
+    lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + "…";
+  }
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineH));
+  return y + lines.length * lineH;
+}
+function loadCorsImage(url, timeoutMs) {
+  return new Promise((res) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    let done = false;
+    const finish = (v) => { if (!done) { done = true; clearTimeout(t); res(v); } };
+    const t = setTimeout(() => finish(null), timeoutMs || 3500);
+    img.onload = () => finish(img);
+    img.onerror = () => finish(null);
+    img.src = url;
+  });
+}
+function latLngToWorldPx(lat, lng, z) {
+  const n = Math.pow(2, z) * 256;
+  const x = ((lng + 180) / 360) * n;
+  const rad = (lat * Math.PI) / 180;
+  const y = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n;
+  return { x, y };
+}
+async function drawRouteMapBox(ctx, bx, by, bw, bh, route, fromQ, toQ, onR, offR, kmStr) {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();
+  ctx.fillStyle = "#eff6ff"; ctx.fillRect(bx, by, bw, bh);
+  let drewTiles = false;
+  if (route && route.routeCoords && route.routeCoords.length >= 2) {
+    const lats = route.routeCoords.map(c => c[0]);
+    const lngs = route.routeCoords.map(c => c[1]);
+    const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+    const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+    const cLat = (minLat + maxLat) / 2, cLng = (minLng + maxLng) / 2;
+    let z = 12;
+    for (let tryZ = 14; tryZ >= 6; tryZ--) {
+      const p1 = latLngToWorldPx(maxLat, minLng, tryZ);
+      const p2 = latLngToWorldPx(minLat, maxLng, tryZ);
+      if (Math.abs(p2.x - p1.x) <= bw - 80 && Math.abs(p2.y - p1.y) <= bh - 90) { z = tryZ; break; }
+    }
+    const center = latLngToWorldPx(cLat, cLng, z);
+    const left = center.x - bw / 2, top = center.y - bh / 2;
+    const txMin = Math.floor(left / 256), txMax = Math.floor((left + bw) / 256);
+    const tyMin = Math.floor(top / 256), tyMax = Math.floor((top + bh) / 256);
+    const jobs = [];
+    for (let tx = txMin; tx <= txMax; tx++) {
+      for (let ty = tyMin; ty <= tyMax; ty++) {
+        jobs.push({ tx, ty, url: `https://tile.openstreetmap.org/${z}/${tx}/${ty}.png` });
+      }
+    }
+    if (jobs.length <= 16) {
+      const imgs = await Promise.all(jobs.map(j => loadCorsImage(j.url, 3500)));
+      const okCount = imgs.filter(Boolean).length;
+      if (okCount >= Math.ceil(jobs.length * 0.6)) {
+        const off = document.createElement("canvas");
+        off.width = bw; off.height = bh;
+        const octx = off.getContext("2d");
+        octx.fillStyle = "#e2e8f0"; octx.fillRect(0, 0, bw, bh);
+        imgs.forEach((im, i) => {
+          if (im) octx.drawImage(im, jobs[i].tx * 256 - left, jobs[i].ty * 256 - top, 256, 256);
+        });
+        try {
+          off.toDataURL("image/png"); // 確認未受 CORS 污染
+          ctx.drawImage(off, bx, by);
+          drewTiles = true;
+          // 畫路線與起訖標記
+          const toXY = (lat, lng) => {
+            const pt = latLngToWorldPx(lat, lng, z);
+            return { x: bx + (pt.x - left), y: by + (pt.y - top) };
+          };
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 9; ctx.beginPath();
+          route.routeCoords.forEach((c, idx) => { const p = toXY(c[0], c[1]); if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+          ctx.stroke();
+          ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 5; ctx.beginPath();
+          route.routeCoords.forEach((c, idx) => { const p = toXY(c[0], c[1]); if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+          ctx.stroke();
+          const pS = toXY(route.pFrom.lat, route.pFrom.lng);
+          const pE = toXY(route.pTo.lat, route.pTo.lng);
+          [[pS, "#15803d", "起"], [pE, "#dc2626", "訖"]].forEach(([pt, col, lbl]) => {
+            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(pt.x, pt.y, 13, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.stroke();
+            ctx.fillStyle = "#fff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(lbl, pt.x, pt.y + 5);
+          });
+          ctx.textAlign = "left";
+          ctx.fillStyle = "rgba(255,255,255,0.88)"; ctx.fillRect(bx + bw - 165, by + bh - 24, 165, 24);
+          ctx.fillStyle = "#334155"; ctx.font = "12px sans-serif"; ctx.fillText("© OpenStreetMap 路線圖", bx + bw - 158, by + bh - 8);
+        } catch (e) { drewTiles = false; }
+      }
+    }
+  }
+  if (!drewTiles) {
+    // 離線或圖磚不可用時：繪製高對比路線資訊卡（絕不留白）
+    ctx.strokeStyle = "#dbeafe"; ctx.lineWidth = 1;
+    for (let gx = bx; gx < bx + bw; gx += 36) { ctx.beginPath(); ctx.moveTo(gx, by); ctx.lineTo(gx, by + bh); ctx.stroke(); }
+    for (let gy = by; gy < by + bh; gy += 36) { ctx.beginPath(); ctx.moveTo(bx, gy); ctx.lineTo(bx + bw, gy); ctx.stroke(); }
+    ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 18px sans-serif";
+    ctx.fillText("路線示意圖（離線／向量備援）", bx + 20, by + 34);
+    if (route && route.routeCoords && route.routeCoords.length >= 2) {
+      const lats = route.routeCoords.map(c => c[0]), lngs = route.routeCoords.map(c => c[1]);
+      const minLat = Math.min(...lats), maxLat = Math.max(...lats), minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+      const pad = 54, w = bw - pad * 2, h = bh - pad * 2 - 36;
+      const sx = maxLng - minLng || 0.01, sy = maxLat - minLat || 0.01;
+      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.beginPath();
+      route.routeCoords.forEach((c, i) => {
+        const px = bx + pad + ((c[1] - minLng) / sx) * w;
+        const py = by + 36 + pad + (1 - (c[0] - minLat) / sy) * h;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      const pS = { x: bx + pad + ((route.pFrom.lng - minLng) / sx) * w, y: by + 36 + pad + (1 - (route.pFrom.lat - minLat) / sy) * h };
+      const pE = { x: bx + pad + ((route.pTo.lng - minLng) / sx) * w, y: by + 36 + pad + (1 - (route.pTo.lat - minLat) / sy) * h };
+      [[pS, "#15803d", "起"], [pE, "#dc2626", "訖"]].forEach(([pt, col, lbl]) => {
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(pt.x, pt.y, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(lbl, pt.x, pt.y + 5);
+      });
+      ctx.textAlign = "left";
+    } else {
+      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 6; ctx.beginPath();
+      ctx.moveTo(bx + 70, by + 130); ctx.bezierCurveTo(bx + 200, by + 130, bx + 260, by + 330, bx + bw - 70, by + 330); ctx.stroke();
+      [[bx + 70, by + 130, "#15803d", "起"], [bx + bw - 70, by + 330, "#dc2626", "訖"]].forEach(([x, y, col, lbl]) => {
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText(lbl, x, y + 5);
+      });
+      ctx.textAlign = "left";
+    }
+    ctx.fillStyle = "rgba(255,255,255,0.94)"; ctx.fillRect(bx + 16, by + bh - 86, bw - 32, 70);
+    ctx.strokeStyle = "#93c5fd"; ctx.lineWidth = 1.5; ctx.strokeRect(bx + 16, by + bh - 86, bw - 32, 70);
+    ctx.fillStyle = "#0f172a"; ctx.font = "bold 15px sans-serif";
+    drawWrappedText(ctx, `${fromQ} → ${toQ}（${kmStr} km）`, bx + 26, by + bh - 58, bw - 52, 20, 1);
+    ctx.fillStyle = "#475569"; ctx.font = "14px sans-serif";
+    drawWrappedText(ctx, `交流道：${onR} → ${offR}`, bx + 26, by + bh - 32, bw - 52, 20, 1);
+  }
+  ctx.restore();
+  ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
+}
+
+async function captureMapVoucher(opts) {
+  opts = opts || {};
+  if (!isDrivingMode()) { if (!opts.silent) toast('目前交通方式為「' + TRANSPORT_LABELS[transportMode] + '」，不產生開車里程與 eTag 憑證圖'); return null; }
   const fromQ = document.getElementById("fFrom").value.trim() || "出發地";
   const toQ = document.getElementById("fTo").value.trim() || "目的地";
   const onR = document.getElementById("fOnRamp").value.trim() || "未填";
   const offR = document.getElementById("fOffRamp").value.trim() || "未填";
-  const km = document.getElementById("fKm").value || "0";
+  const kmNum = Number(document.getElementById("fKm").value) || 0;
   const oil = document.getElementById("fOilFee").value || "0";
   const etag = document.getElementById("fEtagFee").value || "0";
-  const sd = document.getElementById("fStartDate").value || "";
+  const sd = document.getElementById("fStartDate").value || todayLocalISO();
   const ed = document.getElementById("fEndDate").value || sd;
+  const isRound = document.getElementById("fRoundTrip").checked;
+  const sameDay = isSameDayTrip();
+  const oneWayKm = currentRoute ? currentRoute.oneWayKm : (isRound ? kmNum / 2 : kmNum);
+  const est = oneWayKm > 0 ? calcEtagEstimate(oneWayKm, isRound, sameDay) : { std: 0, disc90: 0, mode: isRound ? (sameDay ? "sameDay" : "cross") : "one" };
+  const modeText = etagModeLabel(est);
+  const docNo = "ETAG-" + sd.replace(/-/g, "") + "-" + String(Date.now()).slice(-4);
+  const isManual = !etagAutoFilled && Number(etag) !== est.disc90;
 
   const cv = document.createElement("canvas");
-  cv.width = 1000; cv.height = 560;
+  cv.width = 1200; cv.height = 760;
   const ctx = cv.getContext("2d");
   ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
-  ctx.strokeStyle = "#1a3a6c"; ctx.lineWidth = 4; ctx.strokeRect(10, 10, cv.width - 20, cv.height - 20);
+  ctx.strokeStyle = "#1a3a6c"; ctx.lineWidth = 4; ctx.strokeRect(12, 12, cv.width - 24, cv.height - 24);
 
-  ctx.fillStyle = "#1a3a6c"; ctx.fillRect(10, 10, cv.width - 20, 74);
-  ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px sans-serif";
-  ctx.fillText("公勝保經｜自行開車里程與 eTag 通行費憑證", 36, 58);
+  // 標題列
+  ctx.fillStyle = "#1a3a6c"; ctx.fillRect(12, 12, cv.width - 24, 72);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 28px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+  ctx.fillText("公勝保經｜差旅路線與 eTag 通行費試算證明", 36, 58);
+  ctx.font = "16px sans-serif"; ctx.textAlign = "right";
+  ctx.fillText("單據編號：" + docNo, cv.width - 34, 54);
+  ctx.textAlign = "left";
 
-  ctx.fillStyle = "#0f172a"; ctx.font = "bold 26px sans-serif";
-  ctx.fillText(`路線：${fromQ} → ${toQ}`, 40, 130);
-  ctx.font = "22px sans-serif"; ctx.fillStyle = "#334155";
-  ctx.fillText(`日期：${sd} ${ed && ed !== sd ? "～ " + ed : ""}`, 40, 175);
-  ctx.fillText(`上交流道：${onR}`, 40, 215);
-  ctx.fillText(`下交流道：${offR}`, 40, 255);
-  ctx.fillText(`申報總里程：${km} 公里`, 40, 305);
-  ctx.fillText(`油資換算：${oil} 元（費率 ${state.profile.ratePerKm} 元/km）`, 40, 345);
-  ctx.fillStyle = "#b45309"; ctx.font = "bold 26px sans-serif";
-  ctx.fillText(`eTag 通行費（實報實銷）：${etag} 元`, 40, 395);
+  // 左欄資訊（嚴格限制寬度 maxW=580，絕不與右圖重疊）
+  let y = 122;
+  const lx = 38, maxW = 582;
+  ctx.fillStyle = "#0f172a"; ctx.font = "bold 24px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+  y = drawWrappedText(ctx, `路線：${fromQ} → ${toQ}`, lx, y, maxW, 32, 2) + 8;
 
-  // 繪製簡易示意路線圖
-  ctx.fillStyle = "#f1f5f9"; ctx.fillRect(580, 110, 380, 320);
-  ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2; ctx.strokeRect(580, 110, 380, 320);
-  if (currentRoute && currentRoute.routeCoords.length >= 2) {
-    const lats = currentRoute.routeCoords.map(c => c[0]);
-    const lngs = currentRoute.routeCoords.map(c => c[1]);
-    const minLat = Math.min(...lats), maxLat = Math.max(...lats);
-    const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
-    const pad = 32;
-    const w = 380 - pad * 2, h = 320 - pad * 2;
-    const scaleX = maxLng - minLng || 0.01;
-    const scaleY = maxLat - minLat || 0.01;
-    ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 5; ctx.beginPath();
-    currentRoute.routeCoords.forEach((c, idx) => {
-      const x = 580 + pad + ((c[1] - minLng) / scaleX) * w;
-      const y = 110 + pad + (1 - (c[0] - minLat) / scaleY) * h;
-      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-    ctx.fillStyle = "#15803d"; ctx.beginPath();
-    ctx.arc(580 + pad + ((currentRoute.pFrom.lng - minLng)/scaleX)*w, 110 + pad + (1 - (currentRoute.pFrom.lat - minLat)/scaleY)*h, 8, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = "#dc2626"; ctx.beginPath();
-    ctx.arc(580 + pad + ((currentRoute.pTo.lng - minLng)/scaleX)*w, 110 + pad + (1 - (currentRoute.pTo.lat - minLat)/scaleY)*h, 8, 0, Math.PI*2); ctx.fill();
-  } else {
-    ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 5; ctx.beginPath();
-    ctx.moveTo(640, 170); ctx.lineTo(900, 360); ctx.stroke();
-  }
+  ctx.font = "19px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"; ctx.fillStyle = "#334155";
+  const dateStr = sd + (ed && ed !== sd ? " ～ " + ed : "");
+  y = drawWrappedText(ctx, `出差人：${state.profile.name || ""}（${state.profile.dept || ""}／${state.profile.title || ""}）`, lx, y, maxW, 28, 1) + 4;
+  y = drawWrappedText(ctx, `出差日期：${dateStr}（${modeText}）`, lx, y, maxW, 28, 2) + 4;
+  y = drawWrappedText(ctx, `上交流道：${onR}`, lx, y, maxW, 28, 1) + 2;
+  y = drawWrappedText(ctx, `下交流道：${offR}`, lx, y, maxW, 28, 1) + 4;
+  y = drawWrappedText(ctx, `申報里程：單程 ${oneWayKm.toFixed(1)} km｜計算總里程 ${kmNum} km`, lx, y, maxW, 28, 1) + 4;
+  y = drawWrappedText(ctx, `油資參考：NT$ ${Number(oil).toLocaleString("en-US")} 元（費率 ${state.profile.ratePerKm} 元/km）`, lx, y, maxW, 28, 1) + 14;
 
-  ctx.fillStyle = "#64748b"; ctx.font = "18px sans-serif";
-  ctx.fillText(`產生時間：${new Date().toLocaleString("zh-TW")}｜請款人：${state.profile.name}`, 40, 515);
+  // eTag 試算明細方框
+  const boxY = Math.max(y, 358), boxH = 232;
+  ctx.fillStyle = "#f8fafc"; ctx.fillRect(lx, boxY, maxW, boxH);
+  ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2; ctx.strokeRect(lx, boxY, maxW, boxH);
+  ctx.fillStyle = "#1a3a6c"; ctx.font = "bold 18px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+  ctx.fillText("高公局小型車計程費率試算明細", lx + 16, boxY + 32);
+  ctx.fillStyle = "#475569"; ctx.font = "15px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+  drawWrappedText(ctx, "規則：每日前 20km 免費（扣抵 24 元）｜20–200km 1.2 元/km｜超過 200km 0.9 元/km｜eTag 足額扣款 9 折", lx + 16, boxY + 58, maxW - 32, 22, 2);
+  ctx.fillStyle = "#1e293b"; ctx.font = "18px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+  ctx.fillText(`牌價試算：NT$ ${est.std.toLocaleString("en-US")} 元　｜　eTag 9折試算：NT$ ${est.disc90.toLocaleString("en-US")} 元`, lx + 16, boxY + 124);
+  ctx.fillStyle = "#fff7ed"; ctx.fillRect(lx + 14, boxY + 144, maxW - 28, 72);
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.5; ctx.strokeRect(lx + 14, boxY + 144, maxW - 28, 72);
+  ctx.fillStyle = "#b45309"; ctx.font = "bold 26px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+  ctx.fillText(`本次申報 eTag：NT$ ${Number(etag).toLocaleString("en-US")} 元`, lx + 28, boxY + 186);
+  ctx.fillStyle = "#92400e"; ctx.font = "14px sans-serif";
+  ctx.fillText(isManual ? "（申報金額：使用者實付／手動修改）" : "（申報金額：依高公局 eTag 9 折自動試算）", lx + 28, boxY + 208);
+
+  // 右欄：真實地圖圖磚（CORS 安全）＋ 失敗優雅降級向量路線卡
+  await drawRouteMapBox(ctx, 646, 104, 516, 486, currentRoute, fromQ, toQ, onR, offR, String(kmNum));
+
+  // 底部誠實註記與產生時間
+  ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(36, 616); ctx.lineTo(cv.width - 36, 616); ctx.stroke();
+  ctx.fillStyle = "#475569"; ctx.font = "15px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+  drawWrappedText(ctx, "※ 說明：本試算證明依據交通部高公局小型車計程收費費率估算，供公司財會審核路線與通行費佐證使用；如公司要求實際扣款紀錄，請另至遠通電收（ETC）查詢並附上官方交易明細截圖。", 38, 646, cv.width - 76, 24, 2);
+  ctx.fillStyle = "#64748b"; ctx.font = "15px sans-serif";
+  ctx.fillText(`產生時間：${new Date().toLocaleString("zh-TW")}｜請款人：${state.profile.name || ""}｜系統：公勝差旅費報帳系統`, 38, 722);
 
   const dataUrl = cv.toDataURL("image/png");
+  const safeFrom = fromQ.replace(/[\/:*?"<>|\s]+/g, "").slice(0, 12);
+  const safeTo = toQ.replace(/[\/:*?"<>|\s]+/g, "").slice(0, 12);
   const item = {
     id: "att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-    name: `路線憑證_${fromQ}_${toQ}.png`,
+    tripId: activeFormTripId(),
+    category: "etag_calc",
+    name: `eTag試算證明_${sd}_${safeFrom}-${safeTo}.png`,
     dataUrl,
     width: cv.width,
     height: cv.height,
     addedAt: Date.now()
   };
   attachments.push(item);
-  await dbPutAtt(item);
+  try { await dbPutAtt(item); } catch (e) { toast("⚠️ 憑證圖無法存入瀏覽器資料庫（空間不足或私密模式），建議立即下載保存"); }
+  renderTripVouchers();
   renderAttachments();
-  toast("已產生路線與 eTag 憑證圖並加入附件區");
+  renderAll();
+  if (!opts.silent) toast("✅ 已產生正式路線與 eTag 試算證明圖並綁定至本筆明細");
+  return item;
 }
 
-// =========================================================================
+// ==========================================================================
 // 6. 行程管理 CRUD
 // =========================================================================
+function getTripVouchers(tripId) {
+  return attachments.filter(a => a.tripId === tripId);
+}
+function hasEtagProof(tripId) {
+  return attachments.some(a => a.tripId === tripId && (a.category === "etag_calc" || a.category === "etag_official"));
+}
+function inferTransportMode(t) {
+  if (t.transport && TRANSPORT_LABELS[t.transport]) return t.transport;
+  const hasDrive = (Number(t.oil) || 0) > 0 || (Number(t.etag) || 0) > 0 || (Number(t.km) || 0) > 0;
+  const hasOtherMain = (Number(t.train) || 0) > 0 || (Number(t.flight) || 0) > 0;
+  if (hasDrive && hasOtherMain) return "mixed";
+  if (hasDrive) return "car";
+  if ((Number(t.train) || 0) > 0) return "train";
+  if ((Number(t.flight) || 0) > 0) return "flight";
+  if ((Number(t.taxi) || 0) > 0) return "taxi";
+  if ((Number(t.transOther) || 0) > 0) return "transit";
+  return "car";
+}
+async function restoreRouteMapOnly(fromQ, toQ) {
+  if (!fromQ || !toQ) return;
+  try {
+    const [pFrom, pTo] = await Promise.all([geocodePlace(fromQ), geocodePlace(toQ)]);
+    if (!pFrom || !pTo) return;
+    let oneWayKm = haversineKm(pFrom.lat, pFrom.lng, pTo.lat, pTo.lng) * 1.25;
+    let routeCoords = [[pFrom.lat, pFrom.lng], [pTo.lat, pTo.lng]];
+    try {
+      const c = new AbortController(); const tm = setTimeout(() => c.abort(), 4500);
+      const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${pFrom.lng},${pFrom.lat};${pTo.lng},${pTo.lat}?overview=full&geometries=geojson`, { signal: c.signal });
+      clearTimeout(tm);
+      const d = await r.json();
+      if (d && d.routes && d.routes[0]) {
+        oneWayKm = d.routes[0].distance / 1000;
+        routeCoords = d.routes[0].geometry.coordinates.map(pt => [pt[1], pt[0]]);
+      }
+    } catch (e) {}
+    const onIC = findNearestInterchange(pFrom.lat, pFrom.lng);
+    const offIC = findNearestInterchange(pTo.lat, pTo.lng);
+    const isRound = document.getElementById("fRoundTrip").checked;
+    const totalKm = Number(document.getElementById("fKm").value) || Math.round(oneWayKm * (isRound ? 2 : 1) * 10) / 10;
+    currentRoute = { fromQ, toQ, pFrom, pTo, onIC, offIC, oneWayKm, totalKm, routeCoords };
+    if (map) {
+      if (routeLayer) map.removeLayer(routeLayer);
+      if (markerFrom) map.removeLayer(markerFrom);
+      if (markerTo) map.removeLayer(markerTo);
+      routeLayer = L.polyline(routeCoords, { color: "#1d4ed8", weight: 5, opacity: 0.85 }).addTo(map);
+      markerFrom = L.marker([pFrom.lat, pFrom.lng]).addTo(map).bindPopup(`出發：${fromQ}`);
+      markerTo = L.marker([pTo.lat, pTo.lng]).addTo(map).bindPopup(`目的：${toQ}`);
+      map.fitBounds(routeLayer.getBounds(), { padding: [30, 30] });
+    }
+    if (isDrivingMode() && oneWayKm > 0) {
+      lastEtagEst = calcEtagEstimate(oneWayKm, isRound, isSameDayTrip());
+      renderEtagSuggest();
+    }
+  } catch (e) {}
+}
+function editTrip(id, focusVoucher) {
+  const idx = state.trips.findIndex(t => t.id === id);
+  if (idx < 0) return;
+  const t = state.trips[idx];
+  editingTripId = id;
+  currentRoute = null;
+  const mode = inferTransportMode(t);
+  transportMode = mode;
+  syncTransportUI();
+
+  document.getElementById("fStartDate").value = t.startDate || todayLocalISO();
+  document.getElementById("fEndDate").value = t.endDate || t.startDate || todayLocalISO();
+  document.getElementById("fStartHour").value = t.startHour !== undefined ? t.startHour : 9;
+  document.getElementById("fEndHour").value = t.endHour !== undefined ? t.endHour : 17;
+  document.getElementById("fFrom").value = t.from || "";
+  document.getElementById("fTo").value = t.to || "";
+  document.getElementById("fRoundTrip").checked = t.roundTrip !== false;
+  document.getElementById("fOnRamp").value = t.onRamp || "";
+  document.getElementById("fOffRamp").value = t.offRamp || "";
+  document.getElementById("fKm").value = t.km ? String(t.km) : "";
+  document.getElementById("fOilFee").value = t.oil ? String(t.oil) : "";
+  document.getElementById("fEtagFee").value = t.etag ? String(t.etag) : "";
+  document.getElementById("fTrain").value = t.train ? String(t.train) : "";
+  document.getElementById("fTaxi").value = t.taxi ? String(t.taxi) : "";
+  document.getElementById("fFlight").value = t.flight ? String(t.flight) : "";
+  document.getElementById("fTransOther").value = t.transOther ? String(t.transOther) : "";
+  document.getElementById("fHotel").value = t.hotel ? String(t.hotel) : "";
+  document.getElementById("fMeal").value = t.meal ? String(t.meal) : "";
+  document.getElementById("fMisc").value = t.misc ? String(t.misc) : "";
+  document.getElementById("fSummary").value = t.summary || "";
+  document.getElementById("fNote").value = t.note || "";
+
+  // 保留原本儲存的 eTag（不自動覆蓋）
+  const kmNum = Number(t.km) || 0;
+  const isRound = t.roundTrip !== false;
+  if (isDrivingMode() && kmNum > 0) {
+    lastEtagEst = calcEtagEstimate(isRound ? kmNum / 2 : kmNum, isRound, isSameDayTrip());
+    etagAutoFilled = (t.etagManual === true) ? false : (Number(t.etag) === lastEtagEst.disc90);
+  } else {
+    lastEtagEst = null;
+    etagAutoFilled = !t.etagManual;
+  }
+  renderEtagSuggest();
+
+  const legacyConflict = !t.transport && (Number(t.train) || 0) > 0 && ((Number(t.oil) || 0) > 0 || (Number(t.etag) || 0) > 0);
+  const banner = document.getElementById("editModeBanner");
+  const bText = document.getElementById("editModeText");
+  bText.textContent = `✏️ 正在編輯第 ${idx + 1} 筆明細（${t.startDate || ""} ${t.from || ""}→${t.to || ""}）`
+    + (legacyConflict ? "｜⚠️ 此筆舊資料同時含高鐵與開車油資，若實際搭高鐵請點「🚄 火車／高鐵」再按儲存修改" : "");
+  banner.classList.add("show");
+  document.getElementById("btnSaveTrip").textContent = "💾 儲存修改";
+  document.getElementById("btnCancelEdit").style.display = "inline-flex";
+
+  switchTab("tab-trip");
+  renderTripVouchers();
+  if (focusVoucher) {
+    setTimeout(() => document.getElementById("tripVoucherPanel").scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (t.from && t.to) restoreRouteMapOnly(t.from, t.to);
+}
+function cancelEdit(silent) {
+  editingTripId = null;
+  document.getElementById("editModeBanner").classList.remove("show");
+  document.getElementById("btnSaveTrip").textContent = "➕ 加入本期差旅明細";
+  document.getElementById("btnCancelEdit").style.display = "none";
+  clearTripForm(false);
+  if (!silent) toast("已取消編輯");
+}
 function saveTrip() {
   const sd = document.getElementById("fStartDate").value;
   if (!sd) { toast("請填寫出發日期"); return; }
@@ -1340,21 +1825,25 @@ function saveTrip() {
   const moneyIds = ["fOilFee","fEtagFee","fTrain","fTaxi","fFlight","fTransOther","fHotel","fMeal","fMisc"];
   if (moneyIds.some(id => Number(document.getElementById(id).value) < 0)) { toast("金額不可為負數"); return; }
   const money = (id) => toMoneyInt(document.getElementById(id).value);
-  if (!isDrivingMode()) clearDrivingFields(); // 非開車：確保不存入開車里程、油資、eTag
+  if (!isDrivingMode()) clearDrivingFields();
   if (!isDrivingMode()) updateNoteDraft();
+  const isEdit = !!editingTripId;
+  const targetId = isEdit ? editingTripId : draftTripId;
   const trip = {
-    id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    id: targetId,
     startDate: sd,
     endDate: ed,
     startHour: readHour("fStartHour", 9),
     endHour: readHour("fEndHour", 17),
     from: document.getElementById("fFrom").value.trim(),
     to: document.getElementById("fTo").value.trim(),
+    roundTrip: document.getElementById("fRoundTrip").checked,
     onRamp: document.getElementById("fOnRamp").value.trim(),
     offRamp: document.getElementById("fOffRamp").value.trim(),
     km: Number(document.getElementById("fKm").value) || 0,
     oil: money("fOilFee"),
     etag: money("fEtagFee"),
+    etagManual: !etagAutoFilled,
     train: money("fTrain"),
     taxi: money("fTaxi"),
     flight: money("fFlight"),
@@ -1366,14 +1855,29 @@ function saveTrip() {
     summary: document.getElementById("fSummary").value.trim(),
     note: document.getElementById("fNote").value.trim()
   };
-  state.trips.push(trip);
-  saveState();
-  renderAll();
-  toast("已加入本期差旅明細");
-  clearTripForm();
+  const missingEtag = isDrivingMode() && trip.etag > 0 && !hasEtagProof(targetId);
+  if (isEdit) {
+    const idx = state.trips.findIndex(x => x.id === editingTripId);
+    if (idx >= 0) state.trips[idx] = trip;
+    else state.trips.push(trip);
+    editingTripId = null;
+    document.getElementById("editModeBanner").classList.remove("show");
+    document.getElementById("btnSaveTrip").textContent = "➕ 加入本期差旅明細";
+    document.getElementById("btnCancelEdit").style.display = "none";
+    saveState();
+    renderAll();
+    clearTripForm(false);
+    toast(missingEtag ? `✅ 已更新第 ${idx + 1} 筆（⚠️ 尚未附 eTag 證明，可在明細點「缺eTag證明」補附）` : `✅ 已更新第 ${idx + 1} 筆差旅明細`);
+  } else {
+    state.trips.push(trip);
+    draftTripId = newTripId(); // 換新草稿 ID，保護剛存好的憑證綁定
+    saveState();
+    renderAll();
+    clearTripForm(false);
+    toast(missingEtag ? "已加入明細（⚠️ 本筆有 eTag 尚未附證明，可點明細中的「缺eTag證明」補附）" : "已加入本期差旅明細");
+  }
 }
 function tripSum(t) {
-  // 以 Number() 轉型，避免匯入的備份中金額為字串時變成字串串接（如 "200"+"0" → "2000"）
   const n = (v) => Number(v) || 0;
   return n(t.train)+n(t.taxi)+n(t.oil)+n(t.etag)+n(t.flight)+n(t.transOther)+n(t.hotel)+n(t.meal)+n(t.misc);
 }
@@ -1383,7 +1887,6 @@ function tripsGrandTotal(trips) {
 function tripDateLabel(t) {
   return t.startDate === t.endDate ? toROCShort(t.startDate) : `${toROCShort(t.startDate)}～${String(t.endDate || "").slice(5).replace("-","/")}`;
 }
-// 請款單只有 5 列明細：超過 5 筆時，第 5 列合併其餘筆數，確保各列加總 = 總計 = Excel 總額
 function buildWordClaimRows(trips) {
   const rows = [];
   const limit = trips.length > 5 ? 4 : 5;
@@ -1397,28 +1900,45 @@ function buildWordClaimRows(trips) {
   }
   return rows;
 }
-function deleteTrip(id) {
+async function deleteTrip(id) {
   if (!confirm("確定要刪除這筆差旅明細嗎？")) return;
+  if (editingTripId === id) cancelEdit(true);
   state.trips = state.trips.filter(t => t.id !== id);
+  // 同步清理綁定該筆明細的憑證附件
+  const bound = attachments.filter(a => a.tripId === id);
+  if (bound.length) {
+    attachments = attachments.filter(a => a.tripId !== id);
+    for (const a of bound) { try { await dbDeleteAtt(a.id); } catch (e) {} }
+    renderAttachments();
+  }
   saveState();
   renderAll();
 }
 function clearAllTrips() {
   if (!confirm("確定要清空所有本期差旅明細嗎？")) return;
+  if (editingTripId) cancelEdit(true);
   state.trips = [];
   saveState();
   renderAll();
 }
-function clearTripForm() {
+async function clearTripForm(purgeDraftVouchers) {
   ["fTo","fOnRamp","fOffRamp","fKm","fOilFee","fEtagFee","fTrain","fTaxi","fFlight","fTransOther","fHotel","fMeal","fMisc","fSummary","fNote"].forEach(id => {
     document.getElementById(id).value = "";
   });
   document.getElementById("etagSuggest").innerHTML = "";
   etagAutoFilled = true;
   lastEtagEst = null;
-  syncTransportUI();
-  // 清除上一筆的路線，避免下一筆的 eTag 試算與路線憑證圖沿用舊路線
   currentRoute = null;
+  if (purgeDraftVouchers && !editingTripId) {
+    const orphan = attachments.filter(a => a.tripId === draftTripId);
+    if (orphan.length) {
+      attachments = attachments.filter(a => a.tripId !== draftTripId);
+      for (const a of orphan) { try { await dbDeleteAtt(a.id); } catch (e) {} }
+      renderAttachments();
+    }
+  }
+  syncTransportUI();
+  renderTripVouchers();
 }
 function loadSampleTrips() {
   state.meta.applyDate = "2026-11-16";
@@ -1496,7 +2016,188 @@ function loadImage(src) {
     img.src = src;
   });
 }
-async function convertPdfToImages(file) {
+async function compressImageIfNeeded(dataUrl, maxDim, quality) {
+  const img = await loadImage(dataUrl);
+  if (img.width <= (maxDim || 1600) && img.height <= (maxDim || 1600) && dataUrl.length < 700000) {
+    return { dataUrl, width: img.width, height: img.height };
+  }
+  const scale = Math.min(1, (maxDim || 1600) / Math.max(img.width, img.height));
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(img.width * scale);
+  cv.height = Math.round(img.height * scale);
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  return { dataUrl: cv.toDataURL("image/jpeg", quality || 0.88), width: cv.width, height: cv.height };
+}
+async function handleTripVoucherFiles(fileList) {
+  const files = Array.from(fileList || []).filter(Boolean);
+  const inp = document.getElementById("tripVoucherFileInput");
+  if (inp) inp.value = "";
+  if (!files.length) return;
+  const cat = document.getElementById("tripVoucherCategory").value || "etag_official";
+  const tid = activeFormTripId();
+  let okCount = 0; const failed = [];
+  for (const file of files) {
+    const fname = file.name || "voucher.png";
+    try {
+      if (file.type === "application/pdf" || fname.toLowerCase().endsWith(".pdf")) {
+        const added = await convertPdfToImages(file, { tripId: tid, category: cat });
+        if (added > 0) okCount++; else failed.push(fname);
+      } else if ((file.type || "").startsWith("image/")) {
+        const raw = await readFileAsDataURL(file);
+        const comp = await compressImageIfNeeded(raw, 1600, 0.88);
+        const item = {
+          id: "att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          tripId: tid,
+          category: cat,
+          name: fname,
+          dataUrl: comp.dataUrl,
+          width: comp.width,
+          height: comp.height,
+          addedAt: Date.now()
+        };
+        attachments.push(item);
+        try { await dbPutAtt(item); } catch (e) { toast("⚠️ 憑證無法存入瀏覽器資料庫（空間不足或私密模式），重整後將遺失"); }
+        okCount++;
+      } else { failed.push(fname); }
+    } catch (e) { console.error(e); failed.push(fname); }
+  }
+  renderTripVouchers();
+  renderAttachments();
+  renderAll();
+  toast(failed.length ? `已上傳 ${okCount} 個憑證；${failed.length} 個無法讀取` : `已上傳 ${okCount} 個憑證至本筆明細`);
+}
+function renderTripVouchers() {
+  const grid = document.getElementById("tripVoucherGrid");
+  if (!grid) return;
+  const list = getTripVouchers(activeFormTripId());
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);padding:4px 0;">本筆尚未附加憑證證明。</div>';
+    return;
+  }
+  grid.innerHTML = list.map(a => {
+    const catLbl = VOUCHER_CAT_LABELS[a.category] || "憑證附件";
+    const catCls = a.category === "etag_calc" ? "cat-etag" : (a.category === "etag_official" ? "cat-official" : "");
+    return `<div class="voucher-card">
+      <span class="v-cat ${catCls}">${escapeXml(catLbl)}</span>
+      <img src="${a.dataUrl}" alt="" onclick="openImgModal('${a.id}')">
+      <div style="font-size:0.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeXml(a.name)}">${escapeXml(a.name)}</div>
+      <div class="v-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="downloadAttachment('${a.id}')">⬇ 下載</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="removeAttachment('${a.id}')">刪除</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+function openImgModal(id) {
+  const a = attachments.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById("imgModalTitle").textContent = a.name;
+  document.getElementById("imgModalImg").src = a.dataUrl;
+  document.getElementById("imgModalDl").onclick = () => downloadAttachment(id);
+  document.getElementById("imgModal").classList.add("show");
+}
+function closeImgModal() {
+  document.getElementById("imgModal").classList.remove("show");
+}
+function dataUrlToUint8(dataUrl) {
+  const parts = String(dataUrl || "").split(",");
+  const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+  return { bytes: b64ToUint8(parts[1] || ""), mime };
+}
+function downloadAttachment(id) {
+  const a = attachments.find(x => x.id === id);
+  if (!a) return;
+  const { bytes, mime } = dataUrlToUint8(a.dataUrl);
+  downloadBlob(new Blob([bytes], { type: mime }), a.name || "voucher.png");
+}
+async function downloadVouchersZip() {
+  if (typeof JSZip === "undefined") { toast("ZIP 元件尚未載入，請確認網路連線"); return; }
+  if (!attachments.length) { toast("目前沒有任何憑證附件可打包"); return; }
+  const zip = new JSZip();
+  const indexLines = [
+    "公勝保經｜差旅費憑證附件清單",
+    `出差人：${state.profile.name || ""}（${state.profile.dept || ""}／${state.profile.title || ""}）`,
+    `申請日期：${state.meta.applyDate || todayLocalISO()}｜差旅費總額：NT$ ${tripsGrandTotal(state.trips).toLocaleString("en-US")} 元`,
+    "------------------------------------------------------------"
+  ];
+  const clean = (str) => String(str || "").replace(/[\/:*?"<>|\s]+/g, "").slice(0, 14) || "未命名";
+  const usedNames = new Set();
+  const uniqueName = (base, ext) => {
+    let n = base + "." + ext, k = 2;
+    while (usedNames.has(n)) { n = `${base}_${k}.${ext}`; k++; }
+    usedNames.add(n);
+    return n;
+  };
+  let seq = 0;
+  state.trips.forEach((t, tIdx) => {
+    const vs = getTripVouchers(t.id);
+    indexLines.push(`明細 #${tIdx + 1}｜${t.startDate} ${t.from}→${t.to}｜合計 ${tripSum(t)} 元（油資 ${t.oil||0} / eTag ${t.etag||0} / 火車高鐵 ${t.train||0}）｜憑證 ${vs.length} 件`);
+    vs.forEach((a) => {
+      seq++;
+      const { bytes, mime } = dataUrlToUint8(a.dataUrl);
+      const ext = mime.includes("png") ? "png" : "jpg";
+      const catLbl = clean(VOUCHER_CAT_LABELS[a.category] || "憑證");
+      const fname = uniqueName(`${String(seq).padStart(2, "0")}_${t.startDate || "nodate"}_${clean(t.from)}-${clean(t.to)}_${catLbl}`, ext);
+      zip.file(fname, bytes);
+      indexLines.push(`   - ${fname}`);
+    });
+  });
+  const tripIdSet = new Set(state.trips.map(t => t.id));
+  const loose = attachments.filter(a => !a.tripId || !tripIdSet.has(a.tripId));
+  if (loose.length) {
+    indexLines.push("通用憑證附件：");
+    loose.forEach((a) => {
+      seq++;
+      const { bytes, mime } = dataUrlToUint8(a.dataUrl);
+      const ext = mime.includes("png") ? "png" : "jpg";
+      const base = clean((a.name || "attachment").replace(/\.[^.]+$/, ""));
+      const fname = uniqueName(`${String(seq).padStart(2, "0")}_通用_${base}`, ext);
+      zip.file(fname, bytes);
+      indexLines.push(`   - ${fname}`);
+    });
+  }
+  zip.file("00_憑證清單索引.txt", indexLines.join("\n"));
+  const blob = await zip.generateAsync({ type: "blob", mimeType: "application/zip" });
+  const ym = (state.meta.applyDate || todayLocalISO()).slice(0, 7).replace("-", "");
+  downloadBlob(blob, `公勝差旅憑證包_${ym}.zip`);
+  toast(`✅ 已打包下載 ${seq} 份憑證（ZIP）`);
+}
+function printReportAndVouchers() {
+  const area = document.getElementById("printArea");
+  const p = state.profile, m = state.meta;
+  const grand = tripsGrandTotal(state.trips);
+  const tripRows = state.trips.map((t, i) => `<tr>
+    <td>${i + 1}</td>
+    <td>${escapeXml(tripDateLabel(t))}</td>
+    <td>${escapeXml(t.from)}→${escapeXml(t.to)}</td>
+    <td>${escapeXml(TRANSPORT_LABELS[inferTransportMode(t)] || "")}</td>
+    <td style="text-align:right">${t.km || ""}</td>
+    <td style="text-align:right">${fmtMoney(t.oil)}</td>
+    <td style="text-align:right">${fmtMoney(t.etag)}</td>
+    <td style="text-align:right">${fmtMoney((Number(t.train)||0)+(Number(t.taxi)||0)+(Number(t.flight)||0)+(Number(t.transOther)||0))}</td>
+    <td style="text-align:right">${fmtMoney((Number(t.hotel)||0)+(Number(t.meal)||0)+(Number(t.misc)||0))}</td>
+    <td style="text-align:right"><strong>${fmtMoney(tripSum(t))}</strong></td>
+    <td>${escapeXml(t.summary || "")}</td>
+  </tr>`).join("") || '<tr><td colspan="11" style="text-align:center">尚無差旅明細</td></tr>';
+  const tripMap = new Map(state.trips.map((t, i) => [t.id, { t, idx: i + 1 }]));
+  const vHtml = attachments.map((a, i) => {
+    const info = a.tripId ? tripMap.get(a.tripId) : null;
+    const cap = info
+      ? `憑證 #${i + 1}｜明細 #${info.idx}（${info.t.startDate} ${info.t.from}→${info.t.to}｜eTag ${info.t.etag||0} 元 / 合計 ${tripSum(info.t)} 元）｜${VOUCHER_CAT_LABELS[a.category] || a.name}`
+      : `憑證 #${i + 1}｜${a.name}`;
+    return `<div class="p-voucher"><div class="p-voucher-cap">${escapeXml(cap)}</div><img src="${a.dataUrl}" alt=""></div>`;
+  }).join("") || '<div style="color:#64748b;margin-top:8px;">（本期尚未附加憑證圖片）</div>';
+  area.innerHTML = `<h2>公勝保險經紀人股份有限公司｜差旅費報帳明細與憑證附件</h2>
+    <div class="p-meta">出差人：${escapeXml(p.name)}（${escapeXml(p.dept)}／${escapeXml(p.title)}）｜申請日期：${toROCDateStr(m.applyDate)}｜事由：${escapeXml(m.reason)}｜總額：NT$ ${grand.toLocaleString("en-US")} 元（${numToChineseUpper(grand)}）</div>
+    <table><thead><tr><th>#</th><th>日期</th><th>起訖</th><th>交通</th><th>里程</th><th>油資</th><th>eTag</th><th>其他交通</th><th>宿/膳/雜</th><th>合計</th><th>摘要</th></tr></thead><tbody>${tripRows}</tbody></table>
+    <h3 style="font-size:14px;margin:10px 0 4px;">憑證附件（共 ${attachments.length} 件）</h3>${vHtml}`;
+  setTimeout(() => window.print(), 120);
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeImgModal(); });
+
+async function convertPdfToImages(file, extraMeta) {
   if (typeof pdfjsLib === "undefined") { toast("PDF 轉圖元件未載入"); return 0; }
   let added = 0;
   pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -1511,6 +2212,8 @@ async function convertPdfToImages(file) {
     const dataUrl = cv.toDataURL("image/jpeg", 0.92);
     const item = {
       id: "att_" + Date.now() + "_" + p + "_" + Math.random().toString(36).slice(2,6),
+      tripId: (extraMeta && extraMeta.tripId) || null,
+      category: (extraMeta && extraMeta.category) || "other",
       name: `${file.name}_第${p}頁.jpg`,
       dataUrl,
       width: cv.width,
@@ -1658,25 +2361,34 @@ async function renderAttachmentPreview() {
 function renderAttachments() {
   document.getElementById("attCountBadge").textContent = attachments.length;
   const grid = document.getElementById("attGrid");
-  grid.innerHTML = attachments.map(a => `
-    <div class="att-item">
-      <img src="${a.dataUrl}" alt="">
-      <div style="font-size:0.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeXml(a.name)}</div>
-      <button class="btn btn-danger btn-sm" onclick="removeAttachment('${a.id}')">刪除</button>
-    </div>
-  `).join("");
+  grid.innerHTML = attachments.map(a => {
+    const catLbl = VOUCHER_CAT_LABELS[a.category] || "附件";
+    return `<div class="att-item">
+      <span class="v-cat ${a.category === 'etag_calc' ? 'cat-etag' : (a.category === 'etag_official' ? 'cat-official' : '')}" style="margin-bottom:3px;">${escapeXml(catLbl)}</span>
+      <img src="${a.dataUrl}" alt="" style="cursor:zoom-in;" onclick="openImgModal('${a.id}')">
+      <div style="font-size:0.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeXml(a.name)}">${escapeXml(a.name)}</div>
+      <div class="v-actions">
+        <button class="btn btn-outline btn-sm" onclick="downloadAttachment('${a.id}')">⬇ 下載</button>
+        <button class="btn btn-danger btn-sm" onclick="removeAttachment('${a.id}')">刪除</button>
+      </div>
+    </div>`;
+  }).join("");
   renderAttachmentPreview();
 }
 async function removeAttachment(id) {
   attachments = attachments.filter(a => a.id !== id);
   await dbDeleteAtt(id);
+  renderTripVouchers();
   renderAttachments();
+  renderAll();
 }
 async function clearAllAttachments() {
   if (!confirm("確定要清空所有夾帶的憑證附件嗎？")) return;
   attachments = [];
   await dbClearAtt();
+  renderTripVouchers();
   renderAttachments();
+  renderAll();
 }
 
 // =========================================================================
@@ -2043,9 +2755,19 @@ function renderAll() {
       <td class="num">${fmtMoney((Number(t.train)||0)+(Number(t.taxi)||0)+(Number(t.flight)||0)+(Number(t.transOther)||0))}</td>
       <td class="num">${fmtMoney((Number(t.hotel)||0)+(Number(t.meal)||0)+(Number(t.misc)||0))}</td>
       <td class="num"><strong>${fmtMoney(sum)}</strong></td>
-      <td class="center"><button class="btn btn-danger btn-sm" onclick="deleteTrip('${t.id}')">刪除</button></td>
+      <td class="center">${(() => {
+        const vs = getTripVouchers(t.id);
+        const hasEtag = hasEtagProof(t.id);
+        if ((Number(t.etag) || 0) > 0 && !hasEtag) {
+          return `<button type="button" class="badge-warn" title="點此補產生或上傳 eTag 證明" onclick="editTrip('${t.id}', true)">⚠️ 缺eTag證明</button>`;
+        }
+        if (hasEtag) return `<span class="badge-ok" style="cursor:pointer;" onclick="editTrip('${t.id}', true)">✅ eTag證明(${vs.length})</span>`;
+        if (vs.length) return `<span class="badge-ok" style="cursor:pointer;" onclick="editTrip('${t.id}', true)">📎 憑證(${vs.length})</span>`;
+        return `<span class="badge-muted">—</span>`;
+      })()}</td>
+      <td class="center"><div class="op-btns"><button class="btn btn-outline btn-sm" onclick="editTrip('${t.id}')">編輯</button><button class="btn btn-danger btn-sm" onclick="deleteTrip('${t.id}')">刪除</button></div></td>
     </tr>`;
-  }).join("") || '<tr><td colspan="10" class="center" style="color:var(--muted);padding:18px;">尚無明細，請至「1. 新增行程」加入</td></tr>';
+  }).join("") || '<tr><td colspan="11" class="center" style="color:var(--muted);padding:18px;">尚無明細，請至「1. 新增行程」加入</td></tr>';
   document.getElementById("listTotalAmount").textContent = grandTotal.toLocaleString("en-US");
 
   // Excel Preview
@@ -2257,6 +2979,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   attachments = await dbGetAllAtt();
   renderAll();
   renderAttachments();
+  renderTripVouchers();
 });
 </script>
 </body>
