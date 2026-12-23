@@ -1,7 +1,7 @@
-/* 公勝出差請款 service worker：預先快取本站檔案，供離線使用。
-   發布新版時請同時修改 index.html 內的 APP_VERSION 與這裡的 VERSION，舊快取會自動清除。 */
-const VERSION = '6.0.0';
-const CACHE = 'gongsheng-travel-' + VERSION;
+/* 公勝保經｜差旅費一鍵報帳系統 service worker
+   策略：同源 GET 一律「網路優先」，連不上（離線）才退回快取，確保改版後不會卡在舊版。
+   跨網域請求（OSRM、Nominatim、ArcGIS、OSM 圖磚、CDN 元件）完全不攔截。 */
+const CACHE_NAME = 'gongsheng-travel-v6';
 const PRECACHE = [
   './',
   './index.html',
@@ -15,8 +15,9 @@ const PRECACHE = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => cache.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' }))))
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.all(PRECACHE.map((u) =>
+        cache.add(new Request(u, { cache: 'reload' })).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -25,7 +26,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys
-        .filter((k) => k.startsWith('gongsheng-travel-') && k !== CACHE)
+        .filter((k) => k !== CACHE_NAME)
         .map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
@@ -35,28 +36,21 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // 外部網站（地址定位 ArcGIS／OpenStreetMap、Google 地圖、遠通計費）一律直接走網路，不經快取。
   if (url.origin !== self.location.origin) return;
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // 頁面本身：先抓網路上的最新版，連不上才用快取（離線可開）。
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put('./index.html', copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./index.html', { cacheName: CACHE })
-          .then((hit) => hit || caches.match('./')))
-    );
-    return;
-  }
-
-  // 圖示、manifest 等靜態檔：快取優先，沒有才抓網路。
+  const isNav = req.mode === 'navigate';
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req))
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(isNav ? './index.html' : req, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(isNav ? './index.html' : req, { ignoreSearch: !isNav })
+        .then((hit) => hit || (isNav ? caches.match('./') : undefined))
+        .then((hit) => hit || Response.error()))
   );
 });
